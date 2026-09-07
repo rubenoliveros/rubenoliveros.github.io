@@ -1,11 +1,11 @@
 /* ==========================================================================
-   RUBÉN OLIVEROS - PERSONAL LANDING & DIGITAL QR CARD
-   Minimalist, Premium, Mobile-Optimized Design System
+   RUBÉN OLIVEROS - PERSONAL CONSULTING LANDING & DIGITAL QR CARD
+   Optimized for High Project Conversion (CRO) & Mobile-First UX
    ========================================================================== */
 
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
 
-/* --- CSS Variables & Design Tokens --- */
+/* --- Design Tokens & CSS Variables --- */
 :root {
   /* Light Theme (Default) */
   --bg-canvas: #f8fafc;
@@ -24,19 +24,22 @@
   --accent-primary: #2563eb;
   --accent-hover: #1d4ed8;
   --accent-light: rgba(37, 99, 235, 0.08);
-  --accent-glow: rgba(37, 99, 235, 0.2);
+  --accent-glow: rgba(37, 99, 235, 0.25);
+
+  --cta-bg: #2563eb;
+  --cta-hover: #1d4ed8;
+  --cta-text: #ffffff;
+  --cta-shadow: 0 10px 26px rgba(37, 99, 235, 0.32);
 
   --success-color: #10b981;
   --success-light: rgba(16, 185, 129, 0.1);
 
-  --whatsapp-color: #128c7e;
-  --whatsapp-hover: #075e54;
-  --linkedin-color: #0a66c2;
+  --whatsapp-green: #25d366;
+  --linkedin-blue: #0a66c2;
 
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.06);
-  --shadow-lg: 0 12px 30px rgba(15, 23, 42, 0.08);
-  --shadow-accent: 0 8px 24px rgba(37, 99, 235, 0.25);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.06);
+  --shadow-lg: 0 14px 34px rgba(15, 23, 42, 0.09);
 
   --radius-sm: 8px;
   --radius-md: 14px;
@@ -46,7 +49,6 @@
   --transition-fast: 160ms cubic-bezier(0.4, 0, 0.2, 1);
   --transition-normal: 240ms cubic-bezier(0.4, 0, 0.2, 1);
   --font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
 }
 
 [data-theme="dark"] {
@@ -68,13 +70,17 @@
   --accent-light: rgba(59, 130, 246, 0.14);
   --accent-glow: rgba(59, 130, 246, 0.35);
 
+  --cta-bg: #3b82f6;
+  --cta-hover: #2563eb;
+  --cta-text: #ffffff;
+  --cta-shadow: 0 10px 30px rgba(59, 130, 246, 0.38);
+
   --success-color: #34d399;
   --success-light: rgba(52, 211, 153, 0.14);
 
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.5);
-  --shadow-lg: 0 12px 36px rgba(0, 0, 0, 0.6);
-  --shadow-accent: 0 8px 28px rgba(59, 130, 246, 0.3);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 6px 22px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.6);
 }
 
 /* --- Base & Reset --- */
@@ -107,15 +113,15 @@ body {
   background: radial-gradient(circle at 50% 0%, var(--accent-light) 0%, transparent 60%),
               var(--bg-canvas);
   background-repeat: no-repeat;
-  background-size: 100% 600px, 100% 100%;
+  background-size: 100% 650px, 100% 100%;
 }
 
-/* Background Subtle Grid Texture */
+/* Background Subtle Tech Texture */
 body::before {
   content: "";
   position: absolute;
   inset: 0;
-  height: 600px;
+  height: 650px;
   background-image: 
     linear-gradient(to right, var(--border-color) 1px, transparent 1px),
     linear-gradient(to bottom, var(--border-color) 1px, transparent 1px);
@@ -126,17 +132,17 @@ body::before {
   z-index: 0;
 }
 
-/* --- Layout Container --- */
+/* --- Container --- */
 .page-container {
   width: 100%;
-  max-width: 520px;
+  max-width: 530px;
   margin: 0 auto;
   padding: 16px 18px 48px;
   position: relative;
   z-index: 1;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 22px;
 }
 
 /* --- Top Utility Bar --- */
@@ -144,7 +150,7 @@ body::before {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 8px 4px 4px;
+  padding: 8px 2px 2px;
 }
 
 .location-pill {
@@ -155,7 +161,7 @@ body::before {
   background: var(--bg-card);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-full);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 500;
   color: var(--text-secondary);
   box-shadow: var(--shadow-sm);
@@ -188,7 +194,7 @@ body::before {
   background: transparent;
   border: none;
   font-family: var(--font-family);
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 700;
   color: var(--text-muted);
   padding: 4px 10px;
@@ -232,19 +238,17 @@ body::before {
   fill: none;
 }
 
-/* Hide sun in light mode, hide moon in dark mode */
 .theme-icon-sun { display: none; }
 .theme-icon-moon { display: block; }
-
 [data-theme="dark"] .theme-icon-sun { display: block; }
 [data-theme="dark"] .theme-icon-moon { display: none; }
 
-/* --- Hero Section --- */
+/* --- 1. HERO SECTION --- */
 .hero-card {
   background: var(--bg-card);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
-  padding: 28px 22px 24px;
+  padding: 26px 20px 22px;
   text-align: center;
   box-shadow: var(--shadow-md);
   display: flex;
@@ -264,19 +268,18 @@ body::before {
   background: linear-gradient(90deg, transparent, var(--accent-primary), transparent);
 }
 
-/* Avatar Container with Glow & Badge */
 .avatar-wrapper {
   position: relative;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
 }
 
 .avatar-ring {
-  width: 110px;
-  height: 110px;
+  width: 104px;
+  height: 104px;
   border-radius: 50%;
   padding: 3px;
   background: linear-gradient(135deg, var(--accent-primary), rgba(37, 99, 235, 0.2));
-  box-shadow: var(--shadow-accent);
+  box-shadow: var(--cta-shadow);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -292,19 +295,18 @@ body::before {
   display: block;
 }
 
-/* Status Availability Badge */
 .status-badge {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 5px 12px;
+  padding: 4px 12px;
   background: var(--success-light);
   border: 1px solid rgba(16, 185, 129, 0.25);
   border-radius: var(--radius-full);
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 600;
   color: var(--success-color);
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .pulse-dot {
@@ -317,18 +319,9 @@ body::before {
 }
 
 @keyframes pulse-ring {
-  0% {
-    transform: scale(0.95);
-    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
-  }
-  70% {
-    transform: scale(1);
-    box-shadow: 0 0 0 7px rgba(16, 185, 129, 0);
-  }
-  100% {
-    transform: scale(0.95);
-    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
-  }
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
 }
 
 .profile-name {
@@ -337,189 +330,142 @@ body::before {
   letter-spacing: -0.03em;
   line-height: 1.15;
   color: var(--text-primary);
-  margin-bottom: 6px;
-}
-
-.profile-role {
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--accent-primary);
-  margin-bottom: 14px;
-  line-height: 1.35;
+  margin-bottom: 4px;
 }
 
 .profile-role-tag {
-  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent-primary);
   background: var(--accent-light);
-  padding: 4px 12px;
+  padding: 3px 10px;
   border-radius: var(--radius-full);
-  border: 1px solid rgba(37, 99, 235, 0.15);
+  margin-bottom: 16px;
+  display: inline-block;
 }
 
-.value-headline {
-  font-size: 1.05rem;
-  font-weight: 700;
-  line-height: 1.35;
+/* Punchy Benefit Headline */
+.hero-headline {
+  font-size: 1.48rem;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
   color: var(--text-primary);
   margin-bottom: 8px;
 }
 
-.value-subtitle {
-  font-size: 0.86rem;
+.hero-subtitle {
+  font-size: 0.9rem;
   color: var(--text-secondary);
   line-height: 1.45;
   max-width: 440px;
+  margin-bottom: 20px;
 }
 
-/* --- Quick Action Buttons (Networking) --- */
-.action-buttons-group {
+/* --- DOMINANT PRIMARY CTA --- */
+.hero-cta-group {
+  width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
 }
 
-/* Primary Contact Button (1-Tap vCard) */
-.btn-primary-action {
+.btn-dominant-cta {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
   width: 100%;
-  padding: 15px 20px;
-  background: var(--accent-primary);
-  color: #ffffff;
+  padding: 16px 24px;
+  background: var(--cta-bg);
+  color: var(--cta-text);
   border: none;
   border-radius: var(--radius-md);
   font-family: var(--font-family);
-  font-size: 0.98rem;
-  font-weight: 700;
+  font-size: 1.05rem;
+  font-weight: 800;
   cursor: pointer;
   text-decoration: none;
-  box-shadow: var(--shadow-accent);
+  box-shadow: var(--cta-shadow);
   transition: all var(--transition-fast);
+  position: relative;
 }
 
-.btn-primary-action:hover {
-  background: var(--accent-hover);
+.btn-dominant-cta:hover {
+  background: var(--cta-hover);
   transform: translateY(-2px);
-  box-shadow: 0 10px 28px rgba(37, 99, 235, 0.35);
+  box-shadow: 0 12px 32px rgba(37, 99, 235, 0.45);
 }
 
-.btn-primary-action:active {
+.btn-dominant-cta:active {
   transform: translateY(0);
 }
 
-.btn-primary-action svg {
-  width: 20px;
-  height: 20px;
-  fill: currentColor;
+.btn-icon-whatsapp {
+  width: 22px;
+  height: 22px;
+  fill: #ffffff;
+  flex-shrink: 0;
 }
 
-/* Secondary Actions Grid (WhatsApp, LinkedIn, Email) */
-.secondary-actions-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-}
-
-.btn-secondary-action {
+/* Subtle Secondary Action Strip */
+.hero-secondary-actions {
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  padding: 12px 8px;
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  text-decoration: none;
-  color: var(--text-primary);
-  box-shadow: var(--shadow-sm);
-  cursor: pointer;
-  transition: all var(--transition-fast);
-}
-
-.btn-secondary-action:hover {
-  background: var(--bg-card-hover);
-  border-color: var(--border-strong);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
-}
-
-.btn-secondary-action:active {
-  transform: translateY(0);
-}
-
-.btn-secondary-action svg {
-  width: 20px;
-  height: 20px;
-}
-
-.btn-secondary-action.btn-whatsapp svg {
-  fill: var(--whatsapp-color);
-}
-
-.btn-secondary-action.btn-linkedin svg {
-  fill: var(--linkedin-color);
-}
-
-.btn-secondary-action.btn-email svg {
-  stroke: var(--accent-primary);
-  fill: none;
-  stroke-width: 2;
-}
-
-.btn-action-label {
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-}
-
-/* Copy Link Strip */
-.copy-link-strip {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 10px 14px;
-  background: var(--bg-card);
-  border: 1px dashed var(--border-strong);
-  border-radius: var(--radius-md);
-  cursor: pointer;
-  transition: all var(--transition-fast);
-}
-
-.copy-link-strip:hover {
-  background: var(--bg-card-subtle);
-  border-color: var(--accent-primary);
-}
-
-.copy-link-text {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  gap: 10px;
   font-size: 0.82rem;
-  font-weight: 500;
+}
+
+.btn-subtle-cta {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-family: var(--font-family);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color var(--transition-fast);
+  padding: 4px 6px;
+}
+
+.btn-subtle-cta:hover {
+  color: var(--accent-primary);
+  text-decoration: underline;
+}
+
+.cta-divider {
+  color: var(--text-muted);
+}
+
+/* Trust Micro-Strip */
+.trust-micro-strip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 14px;
+  background: var(--bg-card-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-full);
+  font-size: 0.74rem;
   color: var(--text-secondary);
 }
 
-.copy-link-text svg {
-  width: 15px;
-  height: 15px;
-  stroke: currentColor;
-  stroke-width: 2;
-  fill: none;
+.trust-item strong {
+  color: var(--text-primary);
 }
 
-.copy-pill {
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--accent-primary);
-  background: var(--accent-light);
-  padding: 3px 8px;
-  border-radius: var(--radius-full);
+.trust-dot {
+  color: var(--text-muted);
+  font-size: 0.65rem;
 }
 
-/* --- Section Headers --- */
+/* --- SECTION HEADERS --- */
 .section-header {
   margin-bottom: 12px;
   display: flex;
@@ -528,14 +474,73 @@ body::before {
 }
 
 .section-title {
-  font-size: 0.96rem;
-  font-weight: 700;
+  font-size: 0.95rem;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
   color: var(--text-muted);
 }
 
-/* --- Services Section ("Qué Hago") --- */
+/* --- 2. VALUE PROPOSITION: OUTCOMES GRID --- */
+.outcomes-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.outcome-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-fast), border-color var(--transition-fast);
+}
+
+.outcome-card:hover {
+  border-color: var(--border-focus);
+  transform: translateY(-1px);
+}
+
+.outcome-icon-box {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--accent-light);
+  color: var(--accent-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.outcome-icon-box svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+}
+
+.outcome-text h3 {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 3px;
+  line-height: 1.3;
+}
+
+.outcome-text p {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+/* --- 3. SERVICES SECTION --- */
 .services-list {
   display: flex;
   flex-direction: column;
@@ -592,7 +597,7 @@ body::before {
   line-height: 1.45;
 }
 
-/* --- Impact Stats & Track Record --- */
+/* --- 4. CREDENTIALS & IMPACT STATS --- */
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -609,7 +614,6 @@ body::before {
 }
 
 .stat-number {
-  font-family: var(--font-family);
   font-size: 1.55rem;
   font-weight: 800;
   color: var(--accent-primary);
@@ -625,12 +629,59 @@ body::before {
   line-height: 1.35;
 }
 
-/* --- QR Code & Networking Card --- */
+/* --- 5. REPEATED CONVERSION BANNER --- */
+.conversion-banner {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: 22px 18px;
+  text-align: center;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+.conversion-banner::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent-primary), #10b981);
+}
+
+.banner-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.35;
+}
+
+.banner-subtitle {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  max-width: 420px;
+  margin-bottom: 4px;
+}
+
+.btn-banner-cta {
+  width: 100%;
+  max-width: 380px;
+  margin-top: 4px;
+}
+
+/* --- 6. NETWORKING & QR CODE CARD --- */
 .qr-section-card {
   background: var(--bg-card);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
-  padding: 24px 20px;
+  padding: 22px 18px;
   text-align: center;
   box-shadow: var(--shadow-md);
   display: flex;
@@ -648,108 +699,131 @@ body::before {
   letter-spacing: 0.08em;
   color: var(--accent-primary);
   background: var(--accent-light);
-  padding: 4px 10px;
+  padding: 3px 10px;
   border-radius: var(--radius-full);
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .qr-title {
   font-size: 1.15rem;
   font-weight: 800;
   color: var(--text-primary);
-  margin-bottom: 6px;
+  margin-bottom: 4px;
 }
 
 .qr-instruction {
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   color: var(--text-secondary);
   max-width: 380px;
   line-height: 1.4;
-  margin-bottom: 18px;
+  margin-bottom: 14px;
 }
 
 .qr-frame {
   background: #ffffff;
-  padding: 14px;
-  border-radius: 16px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  padding: 12px;
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
   border: 1px solid rgba(0, 0, 0, 0.06);
-  margin-bottom: 18px;
+  margin-bottom: 14px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
 
-#qrCanvas {
+#qrImage {
   display: block;
-  width: 170px;
-  height: 170px;
+  width: 160px;
+  height: 160px;
 }
 
-.qr-buttons-row {
+/* Save vCard Button inside Card */
+.btn-save-vcard-card {
   display: flex;
-  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 13px 18px;
+  background: var(--bg-card-subtle);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-family: var(--font-family);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  margin-bottom: 12px;
+}
+
+.btn-save-vcard-card:hover {
+  background: var(--accent-light);
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.btn-save-vcard-card svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+/* Secondary Channel Pills (LinkedIn, Email, Copy) */
+.qr-secondary-channels {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
   width: 100%;
 }
 
-.btn-qr-action {
-  flex: 1;
+.channel-pill {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 10px 14px;
-  font-family: var(--font-family);
-  font-size: 0.82rem;
-  font-weight: 600;
-  border-radius: var(--radius-sm);
-  cursor: pointer;
+  padding: 9px 6px;
+  background: var(--bg-card);
   border: 1px solid var(--border-color);
-  background: var(--bg-card-subtle);
-  color: var(--text-primary);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-family: var(--font-family);
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
   transition: all var(--transition-fast);
 }
 
-.btn-qr-action:hover {
+.channel-pill:hover {
   background: var(--bg-card-hover);
   border-color: var(--border-strong);
+  color: var(--text-primary);
 }
 
-.btn-qr-action svg {
+.channel-icon {
   width: 15px;
   height: 15px;
-  stroke: currentColor;
-  stroke-width: 2;
-  fill: none;
+  fill: currentColor;
+  flex-shrink: 0;
 }
 
-/* --- Footer --- */
+.channel-icon-stroke {
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+}
+
+/* --- 7. FOOTER --- */
 .site-footer {
-  margin-top: 8px;
-  padding-top: 20px;
+  margin-top: 4px;
+  padding-top: 18px;
   border-top: 1px solid var(--border-color);
   text-align: center;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-}
-
-.footer-social-links {
-  display: flex;
-  justify-content: center;
-  gap: 16px;
-}
-
-.footer-social-link {
-  color: var(--text-muted);
-  text-decoration: none;
-  font-size: 0.82rem;
-  font-weight: 600;
-  transition: color var(--transition-fast);
-}
-
-.footer-social-link:hover {
-  color: var(--accent-primary);
+  gap: 8px;
 }
 
 .footer-copy {
@@ -757,7 +831,27 @@ body::before {
   color: var(--text-muted);
 }
 
-/* --- Toast Feedback Notification --- */
+.footer-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.footer-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color var(--transition-fast);
+}
+
+.footer-links a:hover {
+  color: var(--accent-primary);
+}
+
+/* --- TOAST FEEDBACK --- */
 .toast-container {
   position: fixed;
   bottom: 24px;
@@ -790,20 +884,22 @@ body::before {
   fill: #10b981;
 }
 
-/* --- Mobile Specific Tweaks (<360px) --- */
+/* --- MOBILE TWEAKS (<360px) --- */
 @media (max-width: 360px) {
   .page-container {
-    padding: 12px 14px 36px;
+    padding: 12px 12px 36px;
   }
   .profile-name {
     font-size: 1.6rem;
   }
-  .secondary-actions-grid {
-    grid-template-columns: 1fr;
+  .hero-headline {
+    font-size: 1.28rem;
   }
-  .btn-secondary-action {
-    flex-direction: row;
-    justify-content: center;
-    padding: 10px;
+  .btn-dominant-cta {
+    font-size: 0.95rem;
+    padding: 14px 16px;
+  }
+  .qr-secondary-channels {
+    grid-template-columns: 1fr;
   }
 }

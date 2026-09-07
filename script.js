@@ -1,7 +1,7 @@
 /**
- * RUBÉN OLIVEROS - PERSONAL LANDING & DIGITAL QR CARD
- * Interactive Features: vCard Generation, Bilingual Switcher,
- * Theme Management, Clipboard Copy, Web Share.
+ * RUBÉN OLIVEROS - PERSONAL CONSULTING LANDING & DIGITAL QR CARD
+ * Optimized for Conversion: WhatsApp Primary CTAs, vCard 3.0 Generation,
+ * Bilingual Engine (ES/EN), Theme Switching, Clipboard & Web Share.
  */
 
 (function () {
@@ -11,8 +11,8 @@
   const CONTACT_DATA = {
     firstName: 'Rubén',
     lastName: 'Oliveros',
-    title: 'Consultor en Automatización, RPA & AI | AI Engineering Leader',
-    titleEn: 'Automation, RPA & AI Consultant | AI Engineering Leader',
+    title: 'Consultor Senior en Automatización, RPA & AI | AI Engineering Leader',
+    titleEn: 'Senior Automation, RPA & AI Consultant | AI Engineering Leader',
     org: 'Consultoría Independiente / AI & Automation',
     orgEn: 'Independent Consulting / AI & Automation',
     phone: '+573022317262',
@@ -23,77 +23,99 @@
     city: 'Medellín',
     state: 'Antioquia',
     country: 'Colombia',
-    noteEs: 'Consultor independiente en automatización de procesos, RPA (UiPath, Power Automate), integraciones API, Python y sistemas agentic con IA.',
-    noteEn: 'Independent consultant in enterprise automation, RPA (UiPath, Power Automate), API integrations, Python, and agentic AI systems.'
+    noteEs: 'Automatizo operaciones con IA, RPA y APIs. Consultor independiente en UiPath, Power Automate, Python y sistemas agentic.',
+    noteEn: 'Automating enterprise operations with AI, RPA, and APIs. Independent consultant in UiPath, Power Automate, Python, and agentic AI.'
   };
 
   // --- Bilingual Dictionary (ES / EN) ---
   const TRANSLATIONS = {
     es: {
       location: 'Medellín, Colombia',
-      statusBadge: 'Disponible para consultoría & proyectos',
-      profileRole: 'Consultor en Automatización, RPA & AI | AI Engineering Leader',
-      valueHeadline: 'Automatización, IA y APIs para operaciones reales',
-      valueSubtitle: 'Consultoría independiente para empresas que quieren automatizar mejor, eliminar errores operativos y escalar con inteligencia.',
-      btnSaveContact: 'Guardar Contacto (.vcf)',
-      btnWhatsApp: 'WhatsApp',
-      btnLinkedIn: 'LinkedIn',
-      btnEmail: 'Email',
-      copyPill: 'Copiar',
-      toastCopied: '¡Enlace copiado al portapapeles!',
-      servicesHeader: 'Qué Hago',
+      statusBadge: 'Disponible para proyectos & consultoría',
+      profileRole: 'Consultor Senior en Automatización, RPA & AI | AI Engineering Leader',
+      heroHeadline: 'Automatizo operaciones con IA, RPA y APIs.',
+      heroSubtitle: 'Ayudo a empresas a reducir trabajo manual, conectar sistemas y escalar con soluciones inteligentes.',
+      heroPrimaryCta: 'Hablemos de tu proyecto',
+      heroSecondaryCta: 'Ver servicios y resultados ↓',
+      heroQuickVcard: 'Guardar contacto (.vcf)',
+      trust1: 'de ingeniería',
+      trust2: 'en producción',
+      trust3: 'Global Remote',
+      outcomesHeader: 'Problemas que Resuelvo',
+      outcome1Title: 'Ahorro masivo de tiempo operativo',
+      outcome1Desc: 'Elimino cientos de horas mensuales perdidas en tareas manuales repetitivas, digitación y conciliación de reportes.',
+      outcome2Title: 'Sistemas conectados sin fricción',
+      outcome2Desc: 'Conecto ERPs legados (SAP, Oracle) con bases de datos y la nube, erradicando silos de información y errores de traspaso.',
+      outcome3Title: 'Escalar operaciones con inteligencia',
+      outcome3Desc: 'Permito procesar mayor volumen transaccional con máxima confiabilidad sin necesidad de inflar costos de nómina.',
+      servicesHeader: 'Servicios Especializados',
       svc1Title: 'Automatización de Procesos (RPA)',
-      svc1Desc: 'Arquitectura, desarrollo y estabilización de robots de software (UiPath, Power Automate) para operaciones de alto volumen y cero margen de error.',
-      svc2Title: 'Integraciones API & Workflows',
-      svc2Desc: 'Conexión fluida entre sistemas legados (SAP, ERPs corporativos) y arquitecturas modernas en la nube mediante Python, microservicios y pipelines de datos de alto rendimiento.',
+      svc1Desc: 'Robots de software (UiPath / Power Automate) para operaciones de alto volumen transaccional, eliminando tareas manuales repetitivas y garantizando cero tiempo de inactividad.',
+      svc2Title: 'Integración de APIs & Workflows de Datos',
+      svc2Desc: 'Arquitectura de microservicios en Python y pipelines automatizados que sincronizan sistemas corporativos en tiempo real, reduciendo tiempos de proceso de minutos a segundos.',
       svc3Title: 'AI Agents & Sistemas Agentic',
-      svc3Desc: 'Diseño y despliegue de soluciones con agentes autónomos, modelos LLM y flujos de decisión con supervisión humana, orientados a ROI y velocidad del negocio.',
-      credentialsHeader: 'Experiencia & Impacto',
-      stat1: 'Años resolviendo fricción en operaciones e ingeniería',
+      svc3Desc: 'Diseño y despliegue de agentes inteligentes y flujos con LLMs para toma de decisiones asistida, análisis profundo y automatización con supervisión humana orientada a ROI medible.',
+      credentialsHeader: 'Experiencia & Autoridad',
+      stat1: 'Años de rigor en ingeniería y sistemas complejos',
       stat2: 'Automatizaciones críticas estabilizadas en producción',
-      stat3: 'Reducción en tiempos de procesamiento de datos contables',
+      stat3: 'Reducción de tiempos en pipelines de datos financieros',
       stat4: 'Liderazgo técnico: desde la arquitectura hasta el negocio',
-      qrBadge: 'Networking Instantáneo',
+      bannerTitle: '¿Tienes un proceso en tu empresa que consume demasiado tiempo o genera errores?',
+      bannerSubtitle: 'Conversemos 15 minutos sin compromiso. Evaluemos tu caso y determinemos si tiene sentido automatizarlo.',
+      bannerCtaText: 'Escríbeme por WhatsApp',
+      qrBadge: 'Tarjeta de Presentación Virtual',
       qrTitle: 'Escanea y Guarda mi Contacto',
-      qrInstruction: 'Apunta la cámara de tu móvil para abrir esta tarjeta y sincronizar mis datos de contacto directamente en tu agenda.',
-      btnDownloadQr: 'Descargar QR',
-      btnShare: 'Compartir',
-      footerVcf: 'vCard',
-      shareTitle: 'Rubén Oliveros | Consultor en Automatización & AI',
-      shareText: 'Tarjeta digital y perfil profesional de Rubén Oliveros'
+      qrInstruction: 'Apunta la cámara de tu móvil para guardar mis datos en tu agenda o compartir mi tarjeta en eventos y reuniones.',
+      btnSaveContact: 'Guardar Contacto en el Teléfono (.vcf)',
+      copyPill: 'Copiar enlace',
+      footerTagline: 'Automatización & AI Engineering',
+      toastCopied: '¡Enlace copiado al portapapeles!',
+      shareTitle: 'Rubén Oliveros | Automatizo operaciones con IA, RPA y APIs',
+      shareText: 'Tarjeta digital y servicios de consultoría de Rubén Oliveros'
     },
     en: {
       location: 'Medellin, Colombia',
-      statusBadge: 'Available for consulting & projects',
-      profileRole: 'Automation, RPA & AI Consultant | AI Engineering Leader',
-      valueHeadline: 'Automation, AI, and APIs for Real Operations',
-      valueSubtitle: 'Independent consulting for enterprises aiming to automate better, eliminate operational friction, and scale with intelligence.',
-      btnSaveContact: 'Save Contact (.vcf)',
-      btnWhatsApp: 'WhatsApp',
-      btnLinkedIn: 'LinkedIn',
-      btnEmail: 'Email',
-      copyPill: 'Copy',
-      toastCopied: 'Link copied to clipboard!',
-      servicesHeader: 'What I Do',
+      statusBadge: 'Available for projects & consulting',
+      profileRole: 'Senior Automation, RPA & AI Consultant | AI Engineering Leader',
+      heroHeadline: 'Automating operations with AI, RPA, and APIs.',
+      heroSubtitle: 'Helping companies eliminate manual work, connect systems, and scale with intelligent automation.',
+      heroPrimaryCta: "Let's discuss your project",
+      heroSecondaryCta: 'Explore services & results ↓',
+      heroQuickVcard: 'Save contact (.vcf)',
+      trust1: 'engineering track record',
+      trust2: 'in production',
+      trust3: 'Global Remote',
+      outcomesHeader: 'Problems I Solve',
+      outcome1Title: 'Massive operational time savings',
+      outcome1Desc: 'Eliminate hundreds of monthly hours wasted on repetitive manual work, data entry, and report reconciliations.',
+      outcome2Title: 'Seamlessly connected systems',
+      outcome2Desc: 'Bridge legacy ERPs (SAP, Oracle) with cloud data pipelines, eliminating information silos and transcription errors.',
+      outcome3Title: 'Scale operations intelligently',
+      outcome3Desc: 'Process higher transactional volume with maximum reliability without linearly inflating payroll costs.',
+      servicesHeader: 'Specialized Services',
       svc1Title: 'Robotic Process Automation (RPA)',
-      svc1Desc: 'Architecture, engineering, and stabilization of enterprise software robots (UiPath, Power Automate) for mission-critical operations with zero margin for error.',
+      svc1Desc: 'Enterprise software robots (UiPath / Power Automate) for high-volume operations, eliminating repetitive manual work with zero downtime.',
       svc2Title: 'API Integrations & Data Workflows',
-      svc2Desc: 'Seamless bridges between legacy systems (SAP, corporate ERPs) and modern cloud architectures using Python, microservices, and ultra-fast data pipelines.',
+      svc2Desc: 'Python microservices and automated pipelines synchronizing corporate systems in real-time, slashing processing times from minutes to seconds.',
       svc3Title: 'AI Agents & Agentic Systems',
-      svc3Desc: 'Design and deployment of autonomous agent workflows, LLMs, and human-in-the-loop decision systems focused on ROI and business velocity.',
-      credentialsHeader: 'Track Record & Impact',
-      stat1: 'Years solving friction across complex operations and tech',
-      stat2: 'Production automations stabilized under rigorous SLAs',
-      stat3: 'Cycle time reduction achieved in critical financial pipelines',
-      stat4: 'End-to-End leadership: from code architecture to executive ROI',
-      qrBadge: 'Instant Networking',
+      svc3Desc: 'Design and deployment of autonomous agent workflows and LLMs for decision support, deep analysis, and human-in-the-loop automation with measurable ROI.',
+      credentialsHeader: 'Track Record & Authority',
+      stat1: 'Years solving friction across complex operations and software',
+      stat2: 'Critical automations stabilized under rigorous production SLAs',
+      stat3: 'Processing time reduction achieved in critical financial pipelines',
+      stat4: 'End-to-End leadership: from architecture to executive business impact',
+      bannerTitle: 'Do you have a process consuming too much time or causing operational errors?',
+      bannerSubtitle: "Let's talk for 15 minutes with no obligation. We'll evaluate your workflow and see if automation makes sense.",
+      bannerCtaText: 'Chat on WhatsApp',
+      qrBadge: 'Virtual Business Card',
       qrTitle: 'Scan to Save My Contact',
-      qrInstruction: 'Point your phone camera to view this digital card and save my contact details directly to your address book.',
-      btnDownloadQr: 'Download QR',
-      btnShare: 'Share',
-      footerVcf: 'vCard',
-      shareTitle: 'Rubén Oliveros | Automation & AI Consultant',
-      shareText: 'Digital business card and professional profile of Rubén Oliveros'
+      qrInstruction: 'Point your phone camera to save my contact details to your address book or share this card during events.',
+      btnSaveContact: 'Save Contact to Phone (.vcf)',
+      copyPill: 'Copy link',
+      footerTagline: 'Automation & AI Engineering',
+      toastCopied: 'Link copied to clipboard!',
+      shareTitle: 'Rubén Oliveros | Operations Automation with AI, RPA & APIs',
+      shareText: 'Digital business card and consulting services of Rubén Oliveros'
     }
   };
 
@@ -109,12 +131,12 @@
   const btnLangEs = document.getElementById('btnLangEs');
   const btnLangEn = document.getElementById('btnLangEn');
   const btnSaveContact = document.getElementById('btnSaveContact');
+  const btnQuickVcard = document.getElementById('btnQuickVcard');
   const btnCopyLink = document.getElementById('btnCopyLink');
-  const btnShareProfile = document.getElementById('btnShareProfile');
   const toastBox = document.getElementById('toastBox');
   const toastMessage = document.getElementById('toastMessage');
 
-  // --- Dynamic URL Detection ---
+  // Dynamic URL
   const currentUrl = (window.location.protocol.startsWith('http') && window.location.hostname !== 'localhost') 
     ? window.location.href.split('?')[0].replace(/\/$/, '') + '/' 
     : 'https://rubenoliveros.github.io/';
@@ -124,7 +146,6 @@
     applyTheme(currentTheme, false);
     applyLanguage(currentLang);
     setupEventListeners();
-    updateDisplayUrl();
   }
 
   // --- Theme Management ---
@@ -168,7 +189,7 @@
 
     // Update document title
     if (lang === 'en') {
-      document.title = 'Rubén Oliveros | Automation, RPA & AI Consultant | AI Engineering Leader';
+      document.title = 'Rubén Oliveros | Automating Operations with AI, RPA & APIs';
     } else {
       document.title = 'Rubén Oliveros | Consultor en Automatización, RPA & AI | AI Engineering Leader';
     }
@@ -201,14 +222,12 @@
   function downloadVCard() {
     const vcardContent = generateVCardString();
     const blob = new Blob([vcardContent], { type: 'text/vcard;charset=utf-8;' });
-    
-    // Create direct anchor download
-    const link = document.createElement('a');
     const filename = `Ruben-Oliveros-Contacto.vcf`;
 
     if (navigator.msSaveBlob) {
       navigator.msSaveBlob(blob, filename);
     } else {
+      const link = document.createElement('a');
       const url = URL.createObjectURL(blob);
       link.href = url;
       link.setAttribute('download', filename);
@@ -218,25 +237,10 @@
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
-    showToast(currentLang === 'en' ? 'Contact card downloaded!' : '¡Tarjeta de contacto descargada!');
+    showToast(currentLang === 'en' ? 'Contact card downloaded!' : '¡Tarjeta de contacto guardada!');
   }
 
-  // --- Display URL sync ---
-  function updateDisplayUrl() {
-    const displayEl = document.querySelector('[data-i18n="copyLinkText"]');
-    if (displayEl) {
-      try {
-        const host = window.location.hostname;
-        if (host && host !== 'localhost' && host !== '127.0.0.1') {
-          displayEl.textContent = host + (window.location.pathname !== '/' ? window.location.pathname : '');
-        }
-      } catch (e) {
-        // Fallback default text
-      }
-    }
-  }
-
-  // --- Copy Link & Feedback Toast ---
+  // --- Toast Feedback ---
   let toastTimer = null;
   function showToast(msg) {
     if (!toastBox) return;
@@ -249,6 +253,7 @@
     }, 2800);
   }
 
+  // --- Copy Page Link ---
   async function copyPageLink() {
     const targetUrl = (window.location.protocol.startsWith('http') && window.location.hostname !== 'localhost') 
       ? window.location.href 
@@ -258,7 +263,6 @@
       if (navigator.clipboard && window.isSecureContext) {
         await navigator.clipboard.writeText(targetUrl);
       } else {
-        // Fallback for older browsers / insecure context
         const textArea = document.createElement('textarea');
         textArea.value = targetUrl;
         textArea.style.position = 'fixed';
@@ -273,42 +277,16 @@
       const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.es;
       showToast(dict.toastCopied);
     } catch (err) {
-      console.error('Error al copiar al portapapeles:', err);
-      showToast(currentLang === 'en' ? 'URL: ' + targetUrl : 'Enlace: ' + targetUrl);
-    }
-  }
-
-  // --- Native Web Share API ---
-  async function shareProfile() {
-    const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.es;
-    const shareData = {
-      title: dict.shareTitle,
-      text: dict.shareText,
-      url: currentUrl
-    };
-
-    if (navigator.share) {
-      try {
-        await navigator.share(shareData);
-      } catch (err) {
-        if (err.name !== 'AbortError') {
-          copyPageLink();
-        }
-      }
-    } else {
-      // Fallback: Copy link
-      copyPageLink();
+      showToast('URL: ' + targetUrl);
     }
   }
 
   // --- Event Listeners Setup ---
   function setupEventListeners() {
-    // Theme Switch
     if (themeToggleBtn) {
       themeToggleBtn.addEventListener('click', toggleTheme);
     }
 
-    // Language buttons
     if (btnLangEs) {
       btnLangEs.addEventListener('click', () => applyLanguage('es'));
     }
@@ -316,28 +294,17 @@
       btnLangEn.addEventListener('click', () => applyLanguage('en'));
     }
 
-    // Contact save button
     if (btnSaveContact) {
       btnSaveContact.addEventListener('click', downloadVCard);
     }
+    if (btnQuickVcard) {
+      btnQuickVcard.addEventListener('click', downloadVCard);
+    }
 
-    // Copy link action
     if (btnCopyLink) {
       btnCopyLink.addEventListener('click', copyPageLink);
-      btnCopyLink.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          copyPageLink();
-        }
-      });
     }
 
-    // Share button
-    if (btnShareProfile) {
-      btnShareProfile.addEventListener('click', shareProfile);
-    }
-
-    // Listen for OS theme preference changes
     if (window.matchMedia) {
       window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
         if (!localStorage.getItem('ro_theme')) {
