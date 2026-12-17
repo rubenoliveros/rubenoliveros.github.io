@@ -2,11 +2,12 @@ BEGIN:VCARD
 VERSION:3.0
 N:Oliveros;Rubén;;;
 FN:Rubén Oliveros
-ORG:Consultoría Independiente / AI & Automation
-TITLE:Consultor en Automatización, RPA & AI | AI Engineering Leader
+ORG:Independent Automation Consulting
+TITLE:Automation & AI Engineering Leader | RPA, Python & SQL
 TEL;TYPE=CELL,VOICE:+573022317262
-EMAIL;TYPE=WORK,INTERNET:rubenoliveros@gmail.com
-URL;TYPE=WORK:https://linkedin.com/in/rubenoliveros
+EMAIL;TYPE=WORK,INTERNET:ruben.oliveros@gmail.com
+URL;TYPE=WORK:https://rubenoliveros.github.io/
+URL;TYPE=LINKEDIN:https://www.linkedin.com/in/rubenoliveros
 ADR;TYPE=WORK:;;Medellín;Antioquia;;Colombia
-NOTE:Consultor independiente en automatización, RPA (UiPath, Power Automate), integraciones API, Python y sistemas agentic con IA.
+NOTE:Enterprise automation, RPA (UiPath, Power Automate), Python/SQL pipelines, and audited production AI.
 END:VCARD

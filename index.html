@@ -1,37 +1,49 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="light">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <meta http-equiv="X-UA-Compatible" content="ie=edge" />
 
   <!-- Primary Meta Tags -->
-  <title>Rubén Oliveros | Consultor en Automatización, RPA & AI | AI Engineering Leader</title>
-  <meta name="title" content="Rubén Oliveros | Automatizo operaciones con IA, RPA y APIs" />
-  <meta name="description" content="Ayudo a empresas a reducir trabajo manual, conectar sistemas y escalar con soluciones inteligentes de automatización, RPA, Python y agentes de IA. Medellín, Colombia." />
-  <meta name="author" content="Rubén Oliveros" />
-  <meta name="keywords" content="Rubén Oliveros, Automatización, RPA, UiPath, Power Automate, AI Engineering, Agentes IA, Python, APIs, Consultor Automatización, Medellín" />
-  <meta name="theme-color" content="#2563eb" id="metaThemeColor" />
+  <title>Rubén Oliveros | Automation &amp; AI Engineering Leader</title>
+  <meta name="title" content="Rubén Oliveros | Automation & AI Engineering Leader" />
+  <meta name="description" content="Enterprise automation, RPA fleets (UiPath, Power Automate), Python/SQL pipelines, and audited production AI for US companies." />
+  <meta name="author" content="Rubén Darío Oliveros Cordero" />
+  <meta name="theme-color" content="#FAFAFA" id="metaThemeColor" />
 
-  <!-- Open Graph / LinkedIn / WhatsApp -->
+  <!-- Open Graph -->
   <meta property="og:type" content="profile" />
   <meta property="og:url" content="https://rubenoliveros.github.io/" />
-  <meta property="og:title" content="Rubén Oliveros | Automatizo operaciones con IA, RPA y APIs" />
-  <meta property="og:description" content="Ayudo a empresas a reducir trabajo manual, conectar sistemas y escalar con soluciones inteligentes. Hablemos de tu proyecto." />
+  <meta property="og:title" content="Rubén Oliveros | Automation & AI Engineering Leader" />
+  <meta property="og:description" content="RPA fleets, Python/SQL data pipelines, and audited production AI for US companies." />
   <meta property="og:image" content="https://rubenoliveros.github.io/assets/ruben-oliveros.png" />
 
   <!-- Twitter Card -->
   <meta property="twitter:card" content="summary_large_image" />
   <meta property="twitter:url" content="https://rubenoliveros.github.io/" />
-  <meta property="twitter:title" content="Rubén Oliveros | Automatizo operaciones con IA, RPA y APIs" />
-  <meta property="twitter:description" content="Ayudo a empresas a reducir trabajo manual, conectar sistemas y escalar con soluciones inteligentes." />
+  <meta property="twitter:title" content="Rubén Oliveros | Automation & AI Engineering Leader" />
+  <meta property="twitter:description" content="RPA fleets, Python/SQL data pipelines, and audited production AI." />
   <meta property="twitter:image" content="https://rubenoliveros.github.io/assets/ruben-oliveros.png" />
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-  <link rel="apple-touch-icon" href="assets/ruben-oliveros.png" />
+  <link rel="apple-touch-icon" href="assets/avatar-ruben.jpg" />
 
-  <!-- Stylesheet -->
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Prevent theme flash before first paint -->
+  <script>
+    (function () {
+      var saved = localStorage.getItem('ro_theme');
+      var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+
   <link rel="stylesheet" href="styles.css" />
 
   <!-- Structured Data (Schema.org Person) -->
@@ -39,20 +51,16 @@
   {
     "@context": "https://schema.org",
     "@type": "Person",
-    "name": "Rubén Oliveros",
-    "jobTitle": "AI Engineering Leader & Automation Consultant",
-    "description": "Automatizo operaciones empresariales con IA, RPA y APIs.",
-    "worksFor": {
-      "@type": "Organization",
-      "name": "Consultoría Independiente"
-    },
+    "name": "Rubén Darío Oliveros Cordero",
+    "jobTitle": "Automation & AI Engineering Leader",
+    "description": "Enterprise automation, RPA fleets, Python/SQL pipelines, and audited AI workflows.",
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "Medellín",
       "addressRegion": "Antioquia",
       "addressCountry": "Colombia"
     },
-    "email": "rubenoliveros@gmail.com",
+    "email": "ruben.oliveros@gmail.com",
     "telephone": "+573022317262",
     "url": "https://rubenoliveros.github.io/",
     "sameAs": [
@@ -64,28 +72,39 @@
 </head>
 <body>
 
-  <main class="page-container" id="mainContainer">
+  <!-- Top Navigation -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand-mark" aria-label="Rubén Oliveros home">
+        <span class="brand-monogram">RO</span>
+        <span class="brand-name">Rubén Oliveros</span>
+      </a>
 
-    <!-- Top Utility Bar -->
-    <header class="top-bar" aria-label="Navegación y controles">
-      <div class="location-pill" title="Ubicación profesional">
-        <svg class="location-icon" viewBox="0 0 24 24">
-          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
-        </svg>
-        <span data-i18n="location">Medellín, Colombia</span>
-      </div>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#what-i-do" data-i18n="navServices">What I Do</a>
+        <a href="#impact" data-i18n="navImpact">Impact</a>
+        <a href="#projects" data-i18n="navProjects">Projects</a>
+        <a href="#contact" data-i18n="navContact">Contact</a>
+      </nav>
 
-      <div class="controls-group">
-        <!-- Language Switcher -->
-        <div class="lang-switch" role="group" aria-label="Seleccionar idioma">
-          <button type="button" class="lang-btn active" id="btnLangEs" aria-label="Español">ES</button>
-          <button type="button" class="lang-btn" id="btnLangEn" aria-label="English">EN</button>
+      <div class="header-controls">
+        <button type="button" class="btn-utility" id="btnOpenQrHeader" aria-label="Open QR digital business card">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <path d="M14 14h3v3h-3zM18 18h3v3h-3zM18 14h3M14 18v3"></path>
+          </svg>
+          <span class="utility-label" data-i18n="btnQrShort">QR</span>
+        </button>
+
+        <div class="lang-switch" role="group" aria-label="Language selector">
+          <button type="button" class="lang-btn active" id="btnLangEn" aria-label="English">EN</button>
+          <button type="button" class="lang-btn" id="btnLangEs" aria-label="Español">ES</button>
         </div>
 
-        <!-- Theme Switcher -->
-        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Cambiar modo claro u oscuro" title="Cambiar tema">
-          <!-- Sun Icon (shown in dark mode) -->
-          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24">
+        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Toggle color theme" title="Toggle theme">
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="12" cy="12" r="5"></circle>
             <line x1="12" y1="1" x2="12" y2="3"></line>
             <line x1="12" y1="21" x2="12" y2="23"></line>
@@ -96,326 +115,446 @@
             <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
             <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
           </svg>
-          <!-- Moon Icon (shown in light mode) -->
-          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24">
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
         </button>
-      </div>
-    </header>
 
-    <!-- 1. HERO SECTION (Conversion-Focused, Benefit-Driven) -->
-    <section class="hero-card" aria-label="Presentación y propuesta de valor">
-      
-      <!-- Profile Photo & Status -->
-      <div class="avatar-wrapper">
-        <div class="avatar-ring">
-          <img 
-            src="assets/ruben-oliveros.png" 
-            alt="Rubén Oliveros - Consultor en Automatización y AI" 
-            class="profile-avatar"
-            id="profileImg"
-            onerror="this.onerror=null; this.src='assets/avatar-default.svg';"
-            loading="eager"
-            width="104"
-            height="104"
-          />
-        </div>
-      </div>
-
-      <!-- Availability Badge -->
-      <div class="status-badge" role="status" aria-live="polite">
-        <span class="pulse-dot"></span>
-        <span data-i18n="statusBadge">Disponible para proyectos & consultoría</span>
-      </div>
-
-      <!-- Identity & Role -->
-      <h1 class="profile-name">Rubén Oliveros</h1>
-      <p class="profile-role-tag" data-i18n="profileRole">
-        Consultor Senior en Automatización, RPA & AI | AI Engineering Leader
-      </p>
-
-      <!-- Benefit-Driven Value Proposition -->
-      <h2 class="hero-headline" data-i18n="heroHeadline">
-        Automatizo operaciones con IA, RPA y APIs.
-      </h2>
-      
-      <p class="hero-subtitle" data-i18n="heroSubtitle">
-        Ayudo a empresas a reducir trabajo manual, conectar sistemas y escalar con soluciones inteligentes.
-      </p>
-
-      <!-- DOMINANT PRIMARY CTA GROUP -->
-      <div class="hero-cta-group">
-        <!-- Dominant WhatsApp Primary CTA Button -->
-        <a 
-          href="https://wa.me/573022317262?text=Hola%20Rub%C3%A9n%2C%20estuve%20viendo%20tu%20perfil%20y%20me%20gustar%C3%ADa%20conversar%20sobre%20un%20proyecto%20de%20automatizaci%C3%B3n%20%2F%20IA%20para%20mi%20empresa." 
-          target="_blank" 
-          rel="noopener noreferrer" 
-          class="btn-dominant-cta"
-          id="heroPrimaryCta"
-          aria-label="Iniciar conversación de proyecto por WhatsApp"
-        >
-          <svg class="btn-icon-whatsapp" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
-            <path fill="#25D366" d="M16.002 2C8.27 2 2 8.27 2 16.002c0 2.696.764 5.213 2.086 7.348L2 30l6.852-2.046a13.93 13.93 0 0 0 7.15 1.954c7.732 0 14.002-6.27 14.002-14.006C30.004 8.27 23.734 2 16.002 2z"/>
-            <path fill="#FFFFFF" d="M23.18 19.34c-.39-.2-2.31-1.14-2.67-1.27-.36-.13-.62-.2-.88.2-.26.39-1.01 1.27-1.24 1.53-.23.26-.46.3-.85.1-.39-.2-1.65-.61-3.14-1.94-1.16-1.03-1.94-2.31-2.17-2.7-.23-.39-.02-.6.17-.79.17-.17.39-.46.59-.69.2-.23.26-.39.39-.65.13-.26.07-.49-.03-.69-.1-.2-.88-2.12-1.21-2.9-.32-.76-.65-.66-.88-.67h-.75c-.26 0-.69.1-1.05.49-.36.39-1.37 1.34-1.37 3.27s1.4 3.8 1.6 4.06c.2.26 2.76 4.22 6.69 5.92.93.4 1.66.64 2.23.82.94.3 1.8.26 2.48.16.76-.11 2.31-.94 2.64-1.85.33-.91.33-1.69.23-1.85-.1-.16-.36-.26-.75-.46z"/>
+        <button type="button" class="icon-btn mobile-menu-btn" id="btnMobileMenu" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
           </svg>
-          <span data-i18n="heroPrimaryCta">Hablemos de tu proyecto</span>
-        </a>
-
-        <!-- Discreet Secondary CTA -->
-        <div class="hero-secondary-actions">
-          <a href="#servicesSection" class="btn-subtle-cta" data-i18n="heroSecondaryCta">
-            Ver servicios y resultados ↓
-          </a>
-          <span class="cta-divider">•</span>
-          <button type="button" class="btn-subtle-cta" id="btnQuickVcard" data-i18n="heroQuickVcard">
-            Guardar contacto (.vcf)
-          </button>
-        </div>
-      </div>
-
-      <!-- Trust Micro-Strip (Immediate Credibility) -->
-      <div class="trust-micro-strip" aria-label="Señales de confianza">
-        <span class="trust-item">
-          <strong>20+ años</strong> <span data-i18n="trust1">de ingeniería</span>
-        </span>
-        <span class="trust-dot">•</span>
-        <span class="trust-item">
-          <strong>100+ bots</strong> <span data-i18n="trust2">en producción</span>
-        </span>
-        <span class="trust-dot">•</span>
-        <span class="trust-item" data-i18n="trust3">Global Remote</span>
-      </div>
-
-    </section>
-
-    <!-- 2. VALUE PROPOSITION: OUTCOMES & PROBLEMS I SOLVE -->
-    <section class="value-outcomes-section" aria-labelledby="outcomesTitle">
-      <div class="section-header">
-        <h2 class="section-title" id="outcomesTitle" data-i18n="outcomesHeader">Problemas que Resuelvo</h2>
-      </div>
-
-      <div class="outcomes-grid">
-        <!-- Outcome 1 -->
-        <div class="outcome-card">
-          <div class="outcome-text">
-            <h3 data-i18n="outcome1Title">Ahorro masivo de tiempo operativo</h3>
-            <p data-i18n="outcome1Desc">
-              Elimino cientos de horas mensuales perdidas en tareas manuales repetitivas, digitación y conciliación de reportes.
-            </p>
-          </div>
-        </div>
-
-        <!-- Outcome 2 -->
-        <div class="outcome-card">
-          <div class="outcome-text">
-            <h3 data-i18n="outcome2Title">Sistemas conectados sin fricción</h3>
-            <p data-i18n="outcome2Desc">
-              Conecto ERPs legados (SAP, Oracle) con bases de datos y la nube, erradicando silos de información y errores de traspaso.
-            </p>
-          </div>
-        </div>
-
-        <!-- Outcome 3 -->
-        <div class="outcome-card">
-          <div class="outcome-text">
-            <h3 data-i18n="outcome3Title">Escalar operaciones con inteligencia</h3>
-            <p data-i18n="outcome3Desc">
-              Permito procesar mayor volumen transaccional con máxima confiabilidad sin necesidad de inflar costos de nómina.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. SERVICES (3 Core Outcome-Driven Offerings) -->
-    <section class="services-section" id="servicesSection" aria-labelledby="servicesTitle">
-      <div class="section-header">
-        <h2 class="section-title" id="servicesTitle" data-i18n="servicesHeader">Servicios Especializados</h2>
-      </div>
-
-      <div class="services-list">
-        <!-- Service 1: RPA -->
-        <article class="service-card">
-          <div class="service-icon-box" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <rect x="3" y="11" width="18" height="10" rx="2"></rect>
-              <circle cx="12" cy="5" r="2"></circle>
-              <path d="M12 7v4"></path>
-              <line x1="8" y1="16" x2="8" y2="16.01"></line>
-              <line x1="16" y1="16" x2="16" y2="16.01"></line>
-            </svg>
-          </div>
-          <div class="service-content">
-            <h3 data-i18n="svc1Title">Automatización de Procesos (RPA)</h3>
-            <p data-i18n="svc1Desc">
-              Robots de software (UiPath / Power Automate) para operaciones de alto volumen transaccional, eliminando tareas manuales repetitivas y garantizando cero tiempo de inactividad.
-            </p>
-          </div>
-        </article>
-
-        <!-- Service 2: APIs & Workflows -->
-        <article class="service-card">
-          <div class="service-icon-box" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <polyline points="16 18 22 12 16 6"></polyline>
-              <polyline points="8 6 2 12 8 18"></polyline>
-              <line x1="14" y1="4" x2="10" y2="20"></line>
-            </svg>
-          </div>
-          <div class="service-content">
-            <h3 data-i18n="svc2Title">Integración de APIs & Workflows de Datos</h3>
-            <p data-i18n="svc2Desc">
-              Arquitectura de microservicios en Python y pipelines automatizados que sincronizan sistemas corporativos en tiempo real, reduciendo tiempos de proceso de minutos a segundos.
-            </p>
-          </div>
-        </article>
-
-        <!-- Service 3: AI Agents -->
-        <article class="service-card">
-          <div class="service-icon-box" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
-            </svg>
-          </div>
-          <div class="service-content">
-            <h3 data-i18n="svc3Title">AI Agents & Sistemas Agentic</h3>
-            <p data-i18n="svc3Desc">
-              Diseño y despliegue de agentes inteligentes y flujos con LLMs para toma de decisiones asistida, análisis profundo y automatización con supervisión humana orientada a ROI medible.
-            </p>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- 4. CREDENTIALS & AUTHORITY (Senior Track Record) -->
-    <section class="credentials-section" aria-labelledby="credentialsTitle">
-      <div class="section-header">
-        <h2 class="section-title" id="credentialsTitle" data-i18n="credentialsHeader">Experiencia & Autoridad</h2>
-      </div>
-
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div class="stat-number">20+</div>
-          <div class="stat-label" data-i18n="stat1">Años de rigor en ingeniería y sistemas complejos</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">100+</div>
-          <div class="stat-label" data-i18n="stat2">Automatizaciones críticas estabilizadas en producción</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">95%</div>
-          <div class="stat-label" data-i18n="stat3">Reducción de tiempos en pipelines de datos financieros</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">E2E</div>
-          <div class="stat-label" data-i18n="stat4">Liderazgo técnico: desde la arquitectura hasta el negocio</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. REPEATED DOMINANT CONVERSION CTA BANNER -->
-    <section class="conversion-banner" aria-label="Llamada a la acción">
-      <h3 class="banner-title" data-i18n="bannerTitle">
-        ¿Tienes un proceso en tu empresa que consume demasiado tiempo o genera errores?
-      </h3>
-      <p class="banner-subtitle" data-i18n="bannerSubtitle">
-        Conversemos 15 minutos sin compromiso. Evaluemos tu caso y determinemos si tiene sentido automatizarlo.
-      </p>
-      <a 
-        href="https://wa.me/573022317262?text=Hola%20Rub%C3%A9n%2C%20quiero%20conversar%2015%20minutos%20para%20evaluar%20un%20caso%20de%20automatizaci%C3%B3n%20en%20mi%20empresa." 
-        target="_blank" 
-        rel="noopener noreferrer" 
-        class="btn-dominant-cta btn-banner-cta"
-        id="bannerPrimaryCta"
-      >
-        <svg class="btn-icon-whatsapp" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
-          <path fill="#25D366" d="M16.002 2C8.27 2 2 8.27 2 16.002c0 2.696.764 5.213 2.086 7.348L2 30l6.852-2.046a13.93 13.93 0 0 0 7.15 1.954c7.732 0 14.002-6.27 14.002-14.006C30.004 8.27 23.734 2 16.002 2z"/>
-          <path fill="#FFFFFF" d="M23.18 19.34c-.39-.2-2.31-1.14-2.67-1.27-.36-.13-.62-.2-.88.2-.26.39-1.01 1.27-1.24 1.53-.23.26-.46.3-.85.1-.39-.2-1.65-.61-3.14-1.94-1.16-1.03-1.94-2.31-2.17-2.7-.23-.39-.02-.6.17-.79.17-.17.39-.46.59-.69.2-.23.26-.39.39-.65.13-.26.07-.49-.03-.69-.1-.2-.88-2.12-1.21-2.9-.32-.76-.65-.66-.88-.67h-.75c-.26 0-.69.1-1.05.49-.36.39-1.37 1.34-1.37 3.27s1.4 3.8 1.6 4.06c.2.26 2.76 4.22 6.69 5.92.93.4 1.66.64 2.23.82.94.3 1.8.26 2.48.16.76-.11 2.31-.94 2.64-1.85.33-.91.33-1.69.23-1.85-.1-.16-.36-.26-.75-.46z"/>
-        </svg>
-        <span data-i18n="bannerCtaText">Escríbeme por WhatsApp</span>
-      </a>
-    </section>
-
-    <!-- 6. NETWORKING & QR CODE CARD (Virtual Business Card) -->
-    <section class="qr-section-card" aria-labelledby="qrTitle">
-      <span class="qr-badge" data-i18n="qrBadge">Tarjeta de Presentación Virtual</span>
-      <h2 class="qr-title" id="qrTitle" data-i18n="qrTitle">Escanea y Guarda mi Contacto</h2>
-      <p class="qr-instruction" data-i18n="qrInstruction">
-        Apunta la cámara de tu móvil para guardar mis datos en tu agenda o compartir mi tarjeta en eventos y reuniones.
-      </p>
-
-      <div class="qr-frame">
-        <img 
-          src="assets/qr-code.svg" 
-          alt="Código QR para guardar el contacto de Rubén Oliveros" 
-          id="qrImage"
-          width="160" 
-          height="160" 
-        />
-      </div>
-
-      <!-- 1-Tap Save Contact Button inside Card -->
-      <button type="button" class="btn-save-vcard-card" id="btnSaveContact" aria-label="Descargar tarjeta de contacto">
-        <svg viewBox="0 0 24 24">
-          <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z"/>
-        </svg>
-        <span data-i18n="btnSaveContact">Guardar Contacto en el Teléfono (.vcf)</span>
-      </button>
-
-      <!-- Secondary Contact Channels (LinkedIn, Email, Copy Link) -->
-      <div class="qr-secondary-channels">
-        <a href="https://www.linkedin.com/in/rubenoliveros" target="_blank" rel="noopener noreferrer" class="channel-pill" id="btnLinkedIn">
-          <svg viewBox="0 0 24 24" class="channel-icon">
-            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.45a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2z"/>
-          </svg>
-          <span>LinkedIn</span>
-        </a>
-
-        <a href="mailto:rubenoliveros@gmail.com?subject=Consulta%20sobre%20proyecto" class="channel-pill" id="btnEmail">
-          <svg viewBox="0 0 24 24" class="channel-icon channel-icon-stroke">
-            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-            <polyline points="22,6 12,13 2,6"/>
-          </svg>
-          <span>Email</span>
-        </a>
-
-        <button type="button" class="channel-pill" id="btnCopyLink">
-          <svg viewBox="0 0 24 24" class="channel-icon channel-icon-stroke">
-            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
-            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
-          </svg>
-          <span data-i18n="copyPill">Copiar enlace</span>
         </button>
       </div>
+    </div>
 
+    <!-- Mobile Navigation Drawer -->
+    <nav class="mobile-drawer" id="mobileDrawer" hidden aria-label="Mobile navigation">
+      <div class="container mobile-drawer-links">
+        <a href="#what-i-do" data-i18n="navServices">What I Do</a>
+        <a href="#impact" data-i18n="navImpact">Impact</a>
+        <a href="#projects" data-i18n="navProjects">Projects</a>
+        <a href="#contact" data-i18n="navContact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container main-content">
+
+    <!-- HERO SECTION -->
+    <section class="hero-section" aria-label="Introduction">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="availability-pill" role="status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-i18n="statusBadge">Remote Roles (US / Global) &amp; Consulting</span>
+          </div>
+
+          <p class="hero-eyebrow" data-i18n="heroEyebrow">
+            Automation &amp; AI Engineering Leader
+          </p>
+
+          <h1 class="hero-title" data-i18n="heroHeadline">
+            I build and run enterprise automations that don't break.
+          </h1>
+
+          <p class="hero-summary" data-i18n="heroSummary">
+            20+ years in engineering. I help US and global teams replace manual work with reliable RPA bots, Python &amp; SQL pipelines, and audited AI.
+          </p>
+
+          <div class="hero-actions">
+            <a
+              href="assets/Ruben_Oliveros_Resume_EN.pdf"
+              download="Ruben_Oliveros_Resume_EN.pdf"
+              class="btn-primary"
+              id="btnDownloadResume"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span data-i18n="ctaResume">Resume (PDF)</span>
+            </a>
+
+            <a
+              href="https://www.linkedin.com/in/rubenoliveros"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-secondary"
+            >
+              <span>LinkedIn ↗</span>
+            </a>
+
+            <a
+              href="mailto:ruben.oliveros@gmail.com?subject=Role%20or%20Automation%20Consulting%20Inquiry"
+              class="btn-ghost"
+              id="heroEmailCta"
+            >
+              <span data-i18n="ctaEmail">Email</span>
+            </a>
+
+            <a
+              href="https://github.com/rubenoliveros"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-ghost"
+            >
+              GitHub ↗
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero-portrait-card" aria-label="Profile overview">
+          <div class="portrait-frame">
+            <img
+              src="assets/avatar-ruben.jpg"
+              alt="Rubén Oliveros headshot"
+              class="portrait-img"
+              width="320"
+              height="320"
+              loading="eager"
+              onerror="this.onerror=null; this.src='assets/ruben-oliveros.png';"
+            />
+          </div>
+          <div class="portrait-meta">
+            <span data-i18n="metaLine1">Medellín, CO · Remote</span>
+            <span data-i18n="metaLine2">English C2 · 23+ UiPath Certs</span>
+          </div>
+        </aside>
+      </div>
+
+      <!-- High-Impact Metrics Band -->
+      <div class="metrics-band" aria-label="Verified production metrics">
+        <div class="metric-cell">
+          <div class="metric-value" data-i18n="metric1Val">7d → 30m</div>
+          <div class="metric-label" data-i18n="metric1">Monthly financial close (load cut 95%)</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-value">100+</div>
+          <div class="metric-label" data-i18n="metric2">Production bots governed &amp; supported</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-value">50+</div>
+          <div class="metric-label" data-i18n="metric3">Enterprise robots built at 99.8% accuracy</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-value">-85%</div>
+          <div class="metric-label" data-i18n="metric4">False alerts cut (200 ms debounce filter)</div>
+        </div>
+      </div>
     </section>
 
-    <!-- 7. MINIMAL FOOTER -->
-    <footer class="site-footer">
-      <p class="footer-copy">
-        © 2026 Rubén Oliveros • <span data-i18n="location">Medellín, Colombia</span> • <span data-i18n="footerTagline">Automatización & AI Engineering</span>
-      </p>
-      <div class="footer-links">
-        <a href="https://www.linkedin.com/in/rubenoliveros" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <span>•</span>
-        <a href="https://github.com/rubenoliveros" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <span>•</span>
-        <a href="mailto:rubenoliveros@gmail.com">Email</a>
+    <!-- 01. WHAT I DO -->
+    <section class="content-section" id="what-i-do" aria-labelledby="servicesHeading">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-index">01</span>
+          <h2 class="section-title" id="servicesHeading" data-i18n="secServicesTitle">What I Do</h2>
+        </div>
       </div>
-    </footer>
+
+      <div class="cards-grid-3">
+        <article class="pillar-card">
+          <h3 class="pillar-title" data-i18n="pil1Title">RPA &amp; Bot Operations</h3>
+          <p class="pillar-body" data-i18n="pil1Body">
+            Build, stabilize, and lead UiPath and Power Automate bot fleets under strict SLAs.
+          </p>
+          <div class="tag-row">
+            <span class="tech-tag">UiPath</span>
+            <span class="tech-tag">Power Automate</span>
+            <span class="tech-tag">Orchestrator</span>
+          </div>
+        </article>
+
+        <article class="pillar-card">
+          <h3 class="pillar-title" data-i18n="pil2Title">Automated Data Pipelines</h3>
+          <p class="pillar-body" data-i18n="pil2Body">
+            Connect ERPs (SAP, Oracle) and APIs with Python &amp; SQL so reports run in seconds, not days.
+          </p>
+          <div class="tag-row">
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">SQL Server</span>
+            <span class="tech-tag">Docker</span>
+            <span class="tech-tag">GCP</span>
+          </div>
+        </article>
+
+        <article class="pillar-card">
+          <h3 class="pillar-title" data-i18n="pil3Title">Safe Production AI</h3>
+          <p class="pillar-body" data-i18n="pil3Body">
+            Add Azure OpenAI where fixed rules fall short, with human approval in Teams and audit logs.
+          </p>
+          <div class="tag-row">
+            <span class="tech-tag">Azure OpenAI</span>
+            <span class="tech-tag">Human-in-the-Loop</span>
+            <span class="tech-tag">Playwright</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02. SELECTED IMPACT (CLICK FOR DETAILS + LINKEDIN REFERENCE) -->
+    <section class="content-section" id="impact" aria-labelledby="impactHeading">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-index">02</span>
+          <h2 class="section-title" id="impactHeading" data-i18n="secImpactTitle">Selected Impact</h2>
+        </div>
+        <a href="https://www.linkedin.com/in/rubenoliveros" target="_blank" rel="noopener noreferrer" class="section-link" data-i18n="linkFullLinkedIn">
+          Full history on LinkedIn ↗
+        </a>
+      </div>
+
+      <div class="impact-list">
+        <!-- Impact 1 -->
+        <article class="impact-row">
+          <div class="impact-metric" data-i18n="case1Metric">170k/mo</div>
+          <div class="impact-info">
+            <div class="impact-meta" data-i18n="case1Meta">Independent Consultant · 2025 - Present</div>
+            <h3 class="impact-title" data-i18n="case1Title">Automated Monthly Financial Close (SAP to Oracle)</h3>
+            <p class="impact-summary" data-i18n="case1Short">
+              Replaced a 7-day manual close across 170k+ monthly transactions with a 30-minute SQL and Azure OpenAI pipeline.
+            </p>
+          </div>
+          <button type="button" class="btn-detail" data-case="sap" data-i18n="btnDetails">
+            Details →
+          </button>
+        </article>
+
+        <!-- Impact 2 -->
+        <article class="impact-row">
+          <div class="impact-metric" data-i18n="case2Metric">100+ bots</div>
+          <div class="impact-info">
+            <div class="impact-meta" data-i18n="case2Meta">Accelirate · 2023 - 2025</div>
+            <h3 class="impact-title" data-i18n="case2Title">Enterprise Bot Fleet Leadership &amp; SLA Recovery</h3>
+            <p class="impact-summary" data-i18n="case2Short">
+              Led pooled RPA operations across 75+ governed automations, including 104 healthcare bots and 44 entertainment bots at 100% availability.
+            </p>
+          </div>
+          <button type="button" class="btn-detail" data-case="accelirate" data-i18n="btnDetails">
+            Details →
+          </button>
+        </article>
+
+        <!-- Impact 3 -->
+        <article class="impact-row">
+          <div class="impact-metric" data-i18n="case3Metric">50+ bots</div>
+          <div class="impact-info">
+            <div class="impact-meta" data-i18n="case3Meta">Neostella · 2021 - 2023</div>
+            <h3 class="impact-title" data-i18n="case3Title">Mortgage, Banking &amp; Document Automation</h3>
+            <p class="impact-summary" data-i18n="case3Short">
+              Built and maintained 50+ UiPath robots (71 processes) at 99.8% accuracy, cutting maintenance overhead by 30%.
+            </p>
+          </div>
+          <button type="button" class="btn-detail" data-case="neostella" data-i18n="btnDetails">
+            Details →
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <!-- 03. ENGINEERING PORTFOLIO -->
+    <section class="content-section" id="projects" aria-labelledby="projectsHeading">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-index">03</span>
+          <h2 class="section-title" id="projectsHeading" data-i18n="secProjTitle">Public Projects</h2>
+        </div>
+        <a href="https://github.com/rubenoliveros" target="_blank" rel="noopener noreferrer" class="section-link" data-i18n="linkAllGitHub">
+          All on GitHub ↗
+        </a>
+      </div>
+
+      <div class="cards-grid-3">
+        <!-- Project 1 -->
+        <article class="project-card">
+          <div class="card-top">
+            <span class="mono-pill">CI Green</span>
+          </div>
+          <h3 class="project-title">ledger-pipeline</h3>
+          <p class="project-body" data-i18n="proj1Short">
+            Synthetic SAP-to-Oracle ledger pipeline with RunID idempotency and a 170k-row batch benchmark.
+          </p>
+          <div class="tag-row">
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">SQL Server</span>
+            <span class="tech-tag">Docker</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/rubenoliveros/ledger-pipeline" target="_blank" rel="noopener noreferrer" class="link-inline" data-i18n="linkRepo">
+              Repository ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="project-card">
+          <div class="card-top">
+            <span class="mono-pill" data-i18n="badgeLiveDemo">Live Demo</span>
+          </div>
+          <h3 class="project-title">messaging-reliability-labs</h3>
+          <p class="project-body" data-i18n="proj2Short">
+            Interactive RabbitMQ &amp; Kafka simulators for idempotent consumers, retries, DLQs, and reconciliation.
+          </p>
+          <div class="tag-row">
+            <span class="tech-tag">RabbitMQ</span>
+            <span class="tech-tag">Kafka</span>
+            <span class="tech-tag">Python</span>
+          </div>
+          <div class="project-links">
+            <a href="https://rubenoliveros.github.io/messaging-reliability-labs/" target="_blank" rel="noopener noreferrer" class="link-inline link-accent" data-i18n="linkLiveDemo">
+              Live Simulator ↗
+            </a>
+            <a href="https://github.com/rubenoliveros/messaging-reliability-labs" target="_blank" rel="noopener noreferrer" class="link-inline" data-i18n="linkRepo">
+              Repository ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="project-card">
+          <div class="card-top">
+            <span class="mono-pill">Python CLI</span>
+          </div>
+          <h3 class="project-title">pdftoany</h3>
+          <p class="project-body" data-i18n="proj3Short">
+            Modular Python CLI converting PDFs to structured Markdown, clean text, or page images in batches.
+          </p>
+          <div class="tag-row">
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">uv</span>
+            <span class="tech-tag">CLI</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/rubenoliveros/pdftoany" target="_blank" rel="noopener noreferrer" class="link-inline" data-i18n="linkRepo">
+              Repository ↗
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 04. CONTACT -->
+    <section class="content-section contact-section" id="contact" aria-labelledby="contactHeading">
+      <div class="contact-card">
+        <div class="contact-copy">
+          <span class="section-index">04</span>
+          <h2 class="contact-title" id="contactHeading" data-i18n="contactTitle">Let's talk.</h2>
+          <p class="contact-sub" data-i18n="contactSub">
+            Hiring for a remote automation role or reviewing a workflow for consulting? Reach out directly.
+          </p>
+        </div>
+
+        <div class="contact-actions">
+          <a
+            href="mailto:ruben.oliveros@gmail.com?subject=Role%20or%20Automation%20Consulting%20Inquiry"
+            class="btn-primary"
+            id="contactEmailBtn"
+          >
+            <span>ruben.oliveros@gmail.com</span>
+          </a>
+
+          <a
+            href="https://wa.me/573022317262?text=Hi%20Rub%C3%A9n%2C%20I%20reviewed%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20role%20or%20automation%20project."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-secondary"
+            id="contactWhatsappBtn"
+          >
+            <span data-i18n="ctaWhatsapp">WhatsApp (+57 302 231 7262)</span>
+          </a>
+
+          <div class="contact-utility-row">
+            <a href="https://www.linkedin.com/in/rubenoliveros" target="_blank" rel="noopener noreferrer" class="channel-chip">LinkedIn ↗</a>
+            <a href="https://github.com/rubenoliveros" target="_blank" rel="noopener noreferrer" class="channel-chip">GitHub ↗</a>
+            <button type="button" class="channel-chip" id="btnOpenQrContact" data-i18n="btnOpenQr">QR / vCard</button>
+            <button type="button" class="channel-chip" id="btnCopyLink" data-i18n="copyPill">Copy link</button>
+          </div>
+        </div>
+      </div>
+    </section>
 
   </main>
 
-  <!-- Floating Toast Feedback -->
-  <div class="toast-container" id="toastBox" role="alert" aria-live="assertive">
-    <svg class="toast-icon" viewBox="0 0 24 24">
-      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
-    </svg>
-    <span id="toastMessage">Enlace copiado al portapapeles</span>
+  <!-- Minimal Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">
+        © 2026 Rubén Oliveros · <span data-i18n="footerLoc">Medellín, Colombia</span>
+      </p>
+      <div class="footer-links">
+        <a href="assets/Ruben_Oliveros_Resume_EN.pdf" download="Ruben_Oliveros_Resume_EN.pdf" id="footerResumeLink" data-i18n="footerResume">Resume (PDF)</a>
+        <span>·</span>
+        <a href="https://www.linkedin.com/in/rubenoliveros" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <span>·</span>
+        <a href="https://github.com/rubenoliveros" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span>·</span>
+        <a href="mailto:ruben.oliveros@gmail.com" data-i18n="ctaEmail">Email</a>
+        <span>·</span>
+        <a href="more.html" class="footer-subtle-link" data-i18n="footerMore">Beyond Work</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Case Detail Modal (Deep Dive on Click) -->
+  <div class="modal-backdrop" id="caseModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="caseModalTitle">
+    <div class="modal-card modal-case">
+      <div class="modal-header">
+        <div>
+          <span class="modal-eyebrow" id="caseModalMeta"></span>
+          <h2 class="modal-title" id="caseModalTitle"></h2>
+        </div>
+        <button type="button" class="modal-close" id="btnCloseCaseModal" aria-label="Close case details">✕</button>
+      </div>
+      <ul class="case-bullets" id="caseModalBullets"></ul>
+      <div class="tag-row" id="caseModalTags"></div>
+      <div class="modal-footer-links">
+        <a href="https://www.linkedin.com/in/rubenoliveros" target="_blank" rel="noopener noreferrer" class="btn-secondary btn-full" data-i18n="linkFullLinkedIn">
+          Full history on LinkedIn ↗
+        </a>
+      </div>
+    </div>
   </div>
 
-  <!-- Main JavaScript Logic -->
+  <!-- QR & Digital Business Card Modal -->
+  <div class="modal-backdrop" id="qrModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="modal-eyebrow" data-i18n="qrBadge">Digital Business Card</span>
+          <h2 class="modal-title" id="qrModalTitle" data-i18n="qrTitle">Scan or Save Contact</h2>
+        </div>
+        <button type="button" class="modal-close" id="btnCloseQrModal" aria-label="Close QR card">✕</button>
+      </div>
+
+      <div class="qr-frame">
+        <img
+          src="assets/qr-code.svg"
+          alt="QR code for Rubén Oliveros portfolio"
+          width="176"
+          height="176"
+        />
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-primary btn-full" id="btnSaveContact" data-i18n="btnSaveContact">
+          Save Contact (.vcf)
+        </button>
+        <button type="button" class="btn-secondary btn-full" id="btnCopyLinkModal" data-i18n="copyPill">
+          Copy link
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Toast Feedback -->
+  <div class="toast-container" id="toastBox" role="alert" aria-live="assertive">
+    <span id="toastMessage">Link copied to clipboard</span>
+  </div>
+
   <script src="script.js"></script>
 </body>
 </html>

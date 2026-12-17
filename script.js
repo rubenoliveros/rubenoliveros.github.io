@@ -1,320 +1,529 @@
 /**
- * RUBÉN OLIVEROS - PERSONAL CONSULTING LANDING & DIGITAL QR CARD
- * Optimized for Conversion: WhatsApp Primary CTAs, vCard 3.0 Generation,
- * Bilingual Engine (ES/EN), Theme Switching, Clipboard & Web Share.
+ * RUBÉN OLIVEROS - EXECUTIVE ENGINEERING PORTFOLIO (V2 HIGH-IMPACT)
+ * EN-first bilingual engine, synced EN/ES PDF resumes, click-through case modal,
+ * QR/vCard modal, mobile navigation drawer, and theme switcher.
  */
 
 (function () {
   'use strict';
 
-  // --- Contact Data Specification ---
   const CONTACT_DATA = {
     firstName: 'Rubén',
     lastName: 'Oliveros',
-    title: 'Consultor Senior en Automatización, RPA & AI | AI Engineering Leader',
-    titleEn: 'Senior Automation, RPA & AI Consultant | AI Engineering Leader',
-    org: 'Consultoría Independiente / AI & Automation',
-    orgEn: 'Independent Consulting / AI & Automation',
+    titleEn: 'Automation & AI Engineering Leader | RPA, Python & SQL',
+    titleEs: 'Líder de Ingeniería en Automatización e IA | RPA, Python y SQL',
+    orgEn: 'Independent Automation Consulting',
+    orgEs: 'Consultoría Independiente de Automatización',
     phone: '+573022317262',
-    email: 'rubenoliveros@gmail.com',
+    email: 'ruben.oliveros@gmail.com',
     url: 'https://rubenoliveros.github.io/',
     linkedIn: 'https://www.linkedin.com/in/rubenoliveros',
-    github: 'https://github.com/rubenoliveros',
     city: 'Medellín',
     state: 'Antioquia',
     country: 'Colombia',
-    noteEs: 'Automatizo operaciones con IA, RPA y APIs. Consultor independiente en UiPath, Power Automate, Python y sistemas agentic.',
-    noteEn: 'Automating enterprise operations with AI, RPA, and APIs. Independent consultant in UiPath, Power Automate, Python, and agentic AI.'
+    noteEn: 'Enterprise automation, RPA (UiPath, Power Automate), Python/SQL pipelines, and audited production AI.',
+    noteEs: 'Automatización empresarial, RPA (UiPath, Power Automate), pipelines Python/SQL e IA auditada en producción.'
   };
 
-  // --- Bilingual Dictionary (ES / EN) ---
-  const TRANSLATIONS = {
-    es: {
-      location: 'Medellín, Colombia',
-      statusBadge: 'Disponible para proyectos & consultoría',
-      profileRole: 'Consultor Senior en Automatización, RPA & AI | AI Engineering Leader',
-      heroHeadline: 'Automatizo operaciones con IA, RPA y APIs.',
-      heroSubtitle: 'Ayudo a empresas a reducir trabajo manual, conectar sistemas y escalar con soluciones inteligentes.',
-      heroPrimaryCta: 'Hablemos de tu proyecto',
-      heroSecondaryCta: 'Ver servicios y resultados ↓',
-      heroQuickVcard: 'Guardar contacto (.vcf)',
-      trust1: 'de ingeniería',
-      trust2: 'en producción',
-      trust3: 'Global Remote',
-      outcomesHeader: 'Problemas que Resuelvo',
-      outcome1Title: 'Ahorro masivo de tiempo operativo',
-      outcome1Desc: 'Elimino cientos de horas mensuales perdidas en tareas manuales repetitivas, digitación y conciliación de reportes.',
-      outcome2Title: 'Sistemas conectados sin fricción',
-      outcome2Desc: 'Conecto ERPs legados (SAP, Oracle) con bases de datos y la nube, erradicando silos de información y errores de traspaso.',
-      outcome3Title: 'Escalar operaciones con inteligencia',
-      outcome3Desc: 'Permito procesar mayor volumen transaccional con máxima confiabilidad sin necesidad de inflar costos de nómina.',
-      servicesHeader: 'Servicios Especializados',
-      svc1Title: 'Automatización de Procesos (RPA)',
-      svc1Desc: 'Robots de software (UiPath / Power Automate) para operaciones de alto volumen transaccional, eliminando tareas manuales repetitivas y garantizando cero tiempo de inactividad.',
-      svc2Title: 'Integración de APIs & Workflows de Datos',
-      svc2Desc: 'Arquitectura de microservicios en Python y pipelines automatizados que sincronizan sistemas corporativos en tiempo real, reduciendo tiempos de proceso de minutos a segundos.',
-      svc3Title: 'AI Agents & Sistemas Agentic',
-      svc3Desc: 'Diseño y despliegue de agentes inteligentes y flujos con LLMs para toma de decisiones asistida, análisis profundo y automatización con supervisión humana orientada a ROI medible.',
-      credentialsHeader: 'Experiencia & Autoridad',
-      stat1: 'Años de rigor en ingeniería y sistemas complejos',
-      stat2: 'Automatizaciones críticas estabilizadas en producción',
-      stat3: 'Reducción de tiempos en pipelines de datos financieros',
-      stat4: 'Liderazgo técnico: desde la arquitectura hasta el negocio',
-      bannerTitle: '¿Tienes un proceso en tu empresa que consume demasiado tiempo o genera errores?',
-      bannerSubtitle: 'Conversemos 15 minutos sin compromiso. Evaluemos tu caso y determinemos si tiene sentido automatizarlo.',
-      bannerCtaText: 'Escríbeme por WhatsApp',
-      qrBadge: 'Tarjeta de Presentación Virtual',
-      qrTitle: 'Escanea y Guarda mi Contacto',
-      qrInstruction: 'Apunta la cámara de tu móvil para guardar mis datos en tu agenda o compartir mi tarjeta en eventos y reuniones.',
-      btnSaveContact: 'Guardar Contacto en el Teléfono (.vcf)',
-      copyPill: 'Copiar enlace',
-      footerTagline: 'Automatización & AI Engineering',
-      toastCopied: '¡Enlace copiado al portapapeles!',
-      shareTitle: 'Rubén Oliveros | Automatizo operaciones con IA, RPA y APIs',
-      shareText: 'Tarjeta digital y servicios de consultoría de Rubén Oliveros'
+  const RESUME_FILES = {
+    en: { href: 'assets/Ruben_Oliveros_Resume_EN.pdf', download: 'Ruben_Oliveros_Resume_EN.pdf' },
+    es: { href: 'assets/Ruben_Oliveros_CV_ES.pdf', download: 'Ruben_Oliveros_CV_ES.pdf' }
+  };
+
+  const WHATSAPP_URLS = {
+    en: 'https://wa.me/573022317262?text=Hi%20Rub%C3%A9n%2C%20I%20reviewed%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20role%20or%20automation%20project.',
+    es: 'https://wa.me/573022317262?text=Hola%20Rub%C3%A9n%2C%20revis%C3%A9%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20conversar%20sobre%20una%20vacante%20o%20un%20proyecto%20de%20automatizaci%C3%B3n.'
+  };
+
+  const EMAIL_URLS = {
+    en: 'mailto:ruben.oliveros@gmail.com?subject=Role%20or%20Automation%20Consulting%20Inquiry',
+    es: 'mailto:ruben.oliveros@gmail.com?subject=Consulta%20sobre%20rol%20o%20proyecto%20de%20automatizaci%C3%B3n'
+  };
+
+  const CASE_DETAILS = {
+    sap: {
+      en: {
+        meta: 'Independent Consultant · 2025 - Present',
+        title: 'Automated Monthly Financial Close (SAP to Oracle)',
+        bullets: [
+          'Built for a Tier-1 telecommunications multinational: automated SAP FAGLL03 exports with Power Automate and Power Automate Desktop, processed in Python and SQL Server Express.',
+          'Unified conflicting classification rules across three regional teams into SQL stored procedures classifying 99.9% of ~170,000 monthly transactions in a single batch.',
+          'Routed ~200 monthly edge cases through Azure OpenAI (structured output + fixed class list), Microsoft Teams human approval, and an audit log tracking real accuracy.',
+          'Batch loading cut database load time from 15 minutes to 42 seconds (95% faster) and end-to-end monthly close from 7 days to 30 minutes.',
+          'Relational staging (stg.*) and audit (ctl.*) schemas with per-run RunID traceability and 12 indexed key families guarantee idempotent reruns.'
+        ],
+        tags: ['Power Automate', 'Python', 'SQL Server', 'Azure OpenAI', 'Power BI', 'Oracle FCCS']
+      },
+      es: {
+        meta: 'Consultor Independiente · 2025 - Actualidad',
+        title: 'Cierre Financiero Automatizado (SAP a Oracle)',
+        bullets: [
+          'Construido para una multinacional de telecomunicaciones Tier-1: extracción contable SAP FAGLL03 con Power Automate y Power Automate Desktop, procesada en Python y SQL Server Express.',
+          'Reglas de clasificación unificadas entre tres unidades regionales en procedimientos SQL que clasifican el 99.9% de ~170,000 transacciones mensuales en un solo lote.',
+          '~200 casos borde al mes pasan por Azure OpenAI (salida estructurada y catálogo cerrado), aprobación humana en Teams y bitácora de auditoría.',
+          'La carga por lotes redujo el tiempo de base de datos de 15 minutos a 42 segundos (95% menos) y el cierre mensual de 7 días a 30 minutos.',
+          'Esquemas stg.* y ctl.* con trazabilidad por RunID y 12 familias de llaves indexadas garantizan reejecuciones idempotentes.'
+        ],
+        tags: ['Power Automate', 'Python', 'SQL Server', 'Azure OpenAI', 'Power BI', 'Oracle FCCS']
+      }
     },
-    en: {
-      location: 'Medellin, Colombia',
-      statusBadge: 'Available for projects & consulting',
-      profileRole: 'Senior Automation, RPA & AI Consultant | AI Engineering Leader',
-      heroHeadline: 'Automating operations with AI, RPA, and APIs.',
-      heroSubtitle: 'Helping companies eliminate manual work, connect systems, and scale with intelligent automation.',
-      heroPrimaryCta: "Let's discuss your project",
-      heroSecondaryCta: 'Explore services & results ↓',
-      heroQuickVcard: 'Save contact (.vcf)',
-      trust1: 'engineering track record',
-      trust2: 'in production',
-      trust3: 'Global Remote',
-      outcomesHeader: 'Problems I Solve',
-      outcome1Title: 'Massive operational time savings',
-      outcome1Desc: 'Eliminate hundreds of monthly hours wasted on repetitive manual work, data entry, and report reconciliations.',
-      outcome2Title: 'Seamlessly connected systems',
-      outcome2Desc: 'Bridge legacy ERPs (SAP, Oracle) with cloud data pipelines, eliminating information silos and transcription errors.',
-      outcome3Title: 'Scale operations intelligently',
-      outcome3Desc: 'Process higher transactional volume with maximum reliability without linearly inflating payroll costs.',
-      servicesHeader: 'Specialized Services',
-      svc1Title: 'Robotic Process Automation (RPA)',
-      svc1Desc: 'Enterprise software robots (UiPath / Power Automate) for high-volume operations, eliminating repetitive manual work with zero downtime.',
-      svc2Title: 'API Integrations & Data Workflows',
-      svc2Desc: 'Python microservices and automated pipelines synchronizing corporate systems in real-time, slashing processing times from minutes to seconds.',
-      svc3Title: 'AI Agents & Agentic Systems',
-      svc3Desc: 'Design and deployment of autonomous agent workflows and LLMs for decision support, deep analysis, and human-in-the-loop automation with measurable ROI.',
-      credentialsHeader: 'Track Record & Authority',
-      stat1: 'Years solving friction across complex operations and software',
-      stat2: 'Critical automations stabilized under rigorous production SLAs',
-      stat3: 'Processing time reduction achieved in critical financial pipelines',
-      stat4: 'End-to-End leadership: from architecture to executive business impact',
-      bannerTitle: 'Do you have a process consuming too much time or causing operational errors?',
-      bannerSubtitle: "Let's talk for 15 minutes with no obligation. We'll evaluate your workflow and see if automation makes sense.",
-      bannerCtaText: 'Chat on WhatsApp',
-      qrBadge: 'Virtual Business Card',
-      qrTitle: 'Scan to Save My Contact',
-      qrInstruction: 'Point your phone camera to save my contact details to your address book or share this card during events.',
-      btnSaveContact: 'Save Contact to Phone (.vcf)',
-      copyPill: 'Copy link',
-      footerTagline: 'Automation & AI Engineering',
-      toastCopied: 'Link copied to clipboard!',
-      shareTitle: 'Rubén Oliveros | Operations Automation with AI, RPA & APIs',
-      shareText: 'Digital business card and consulting services of Rubén Oliveros'
+    accelirate: {
+      en: {
+        meta: 'Accelirate · 2023 - 2025',
+        title: 'Enterprise Bot Fleet Leadership & SLA Recovery',
+        bullets: [
+          'Regional Lead governing 75+ complex production automations under the AcceliOPS pooled model (600 to 900 Agile Points/month), decoupling fleet growth from linear headcount.',
+          'Supported 104 production bots for a US enterprise healthcare network across EPIC, GHX, and PeopleSoft (121+ incidents resolved per quarter under strict clinical SLAs).',
+          'Maintained 44 production bots for a global entertainment enterprise at 100% availability with zero open incidents, tracked via UiPath Insights.',
+          'Designed 200 ms debounce filters cutting false network-latency alerts by 85%, and resolved recurring cent-rounding exceptions with a +/- $0.05 tolerance rule.',
+          'Built a regional Community of Practice for remote engineers: hiring, 1:1s, mentoring, code reviews, and performance management.'
+        ],
+        tags: ['UiPath', 'Orchestrator', 'UiPath Insights', 'EPIC / GHX / PeopleSoft', 'Team Leadership']
+      },
+      es: {
+        meta: 'Accelirate · 2023 - 2025',
+        title: 'Liderazgo de Flotas RPA y Recuperación de SLAs',
+        bullets: [
+          'Regional Lead gobernando más de 75 automatizaciones complejas bajo el modelo compartido AcceliOPS (600 a 900 puntos Agile al mes).',
+          'Soporte a 104 bots en producción para una red hospitalaria en EE. UU. sobre EPIC, GHX y PeopleSoft (121+ incidentes trimestrales bajo SLAs clínicos).',
+          '44 bots en producción para una empresa global de entretenimiento al 100% de disponibilidad y cero incidentes abiertos con UiPath Insights.',
+          'Filtros debounce de 200 ms redujeron en 85% las falsas alertas por latencia de red; corrección de redondeos con tolerancia de +/- $0.05.',
+          'Creación de una Comunidad de Práctica regional para ingenieros remotos: contratación, 1:1s, mentoría y desempeño.'
+        ],
+        tags: ['UiPath', 'Orchestrator', 'UiPath Insights', 'EPIC / GHX / PeopleSoft', 'Liderazgo']
+      }
+    },
+    neostella: {
+      en: {
+        meta: 'Neostella · 2021 - 2023',
+        title: 'Mortgage, Banking & Document Automation',
+        bullets: [
+          'Designed, developed, and maintained 50+ production robots in UiPath Orchestrator supporting 71 processes and 99 sub-processes across North American mortgage, banking, insurance, and logistics clients.',
+          'Achieved 99.8% transactional accuracy (~500 daily complex transactions) and cut bot maintenance overhead by ~30% through REFramework standardization.',
+          'Automated loan workflows in Encompass (ICE Mortgage Technology) via APIs and UiPath bots, and integrated MeridianLink SmartAPI v2.7 over TLS 1.2+.',
+          'Refactored a legacy 64-branch automation into a single modular flow in under 1 week, and deployed UiPath AI Center and Document Understanding.'
+        ],
+        tags: ['UiPath REFramework', '50+ Robots', 'Document Understanding', 'Encompass API', 'MeridianLink']
+      },
+      es: {
+        meta: 'Neostella · 2021 - 2023',
+        title: 'Automatización Hipotecaria, Bancaria y Documental',
+        bullets: [
+          'Diseño, desarrollo y mantenimiento de más de 50 robots en producción en UiPath Orchestrator (71 procesos y 99 subprocesos) para clientes de hipotecas, banca, seguros y logística en Norteamérica.',
+          '99.8% de precisión transaccional (~500 transacciones diarias complejas) y reducción de ~30% en carga de mantenimiento mediante estandarización en REFramework.',
+          'Automatización de flujos de crédito en Encompass (ICE Mortgage Technology) vía APIs y bots UiPath, e integración con MeridianLink SmartAPI v2.7 sobre TLS 1.2+.',
+          'Refactorización en menos de 1 semana de una automatización heredada de 64 ramas a un flujo modular único, más despliegue de AI Center y Document Understanding.'
+        ],
+        tags: ['UiPath REFramework', '50+ Robots', 'Document Understanding', 'Encompass API', 'MeridianLink']
+      }
     }
   };
 
-  // State
-  let currentLang = localStorage.getItem('ro_lang') || 'es';
-  let currentTheme = localStorage.getItem('ro_theme') || 
-    (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  const TRANSLATIONS = {
+    en: {
+      docTitle: 'Rubén Oliveros | Automation & AI Engineering Leader',
+      navServices: 'What I Do',
+      navImpact: 'Impact',
+      navProjects: 'Projects',
+      navContact: 'Contact',
+      btnQrShort: 'QR',
+      statusBadge: 'Remote Roles (US / Global) & Consulting',
+      heroEyebrow: 'Automation & AI Engineering Leader',
+      heroHeadline: "I build and run enterprise automations that don't break.",
+      heroSummary: '20+ years in engineering. I help US and global teams replace manual work with reliable RPA bots, Python & SQL pipelines, and audited AI.',
+      ctaResume: 'Resume (PDF)',
+      ctaEmail: 'Email',
+      metaLine1: 'Medellín, CO · Remote',
+      metaLine2: 'English C2 · 23+ UiPath Certs',
+      metric1Val: '7d → 30m',
+      metric1: 'Monthly financial close (load cut 95%)',
+      metric2: 'Production bots governed & supported',
+      metric3: 'Enterprise robots built at 99.8% accuracy',
+      metric4: 'False alerts cut (200 ms debounce filter)',
+      secServicesTitle: 'What I Do',
+      pil1Title: 'RPA & Bot Operations',
+      pil1Body: 'Build, stabilize, and lead UiPath and Power Automate bot fleets under strict SLAs.',
+      pil2Title: 'Automated Data Pipelines',
+      pil2Body: 'Connect ERPs (SAP, Oracle) and APIs with Python & SQL so reports run in seconds, not days.',
+      pil3Title: 'Safe Production AI',
+      pil3Body: 'Add Azure OpenAI where fixed rules fall short, with human approval in Teams and audit logs.',
+      secImpactTitle: 'Selected Impact',
+      linkFullLinkedIn: 'Full history on LinkedIn ↗',
+      case1Metric: '170k/mo',
+      case1Meta: 'Independent Consultant · 2025 - Present',
+      case1Title: 'Automated Monthly Financial Close (SAP to Oracle)',
+      case1Short: 'Replaced a 7-day manual close across 170k+ monthly transactions with a 30-minute SQL and Azure OpenAI pipeline.',
+      case2Metric: '100+ bots',
+      case2Meta: 'Accelirate · 2023 - 2025',
+      case2Title: 'Enterprise Bot Fleet Leadership & SLA Recovery',
+      case2Short: 'Led pooled RPA operations across 75+ governed automations, including 104 healthcare bots and 44 entertainment bots at 100% availability.',
+      case3Metric: '50+ bots',
+      case3Meta: 'Neostella · 2021 - 2023',
+      case3Title: 'Mortgage, Banking & Document Automation',
+      case3Short: 'Built and maintained 50+ UiPath robots (71 processes) at 99.8% accuracy, cutting maintenance overhead by 30%.',
+      btnDetails: 'Details →',
+      secProjTitle: 'Public Projects',
+      linkAllGitHub: 'All on GitHub ↗',
+      proj1Short: 'Synthetic SAP-to-Oracle ledger pipeline with RunID idempotency and a 170k-row batch benchmark.',
+      proj2Short: 'Interactive RabbitMQ & Kafka simulators for idempotent consumers, retries, DLQs, and reconciliation.',
+      badgeLiveDemo: 'Live Demo',
+      proj3Short: 'Modular Python CLI converting PDFs to structured Markdown, clean text, or page images in batches.',
+      linkRepo: 'Repository ↗',
+      linkLiveDemo: 'Live Simulator ↗',
+      contactTitle: "Let's talk.",
+      contactSub: 'Hiring for a remote automation role or reviewing a workflow for consulting? Reach out directly.',
+      ctaWhatsapp: 'WhatsApp (+57 302 231 7262)',
+      btnOpenQr: 'QR / vCard',
+      copyPill: 'Copy link',
+      footerLoc: 'Medellín, Colombia',
+      footerResume: 'Resume (PDF)',
+      footerMore: 'Beyond Work',
+      moreDocTitle: 'Rubén Oliveros | Beyond Work',
+      backPortfolio: '← Back to Portfolio',
+      moreEyebrow: 'Off the Clock',
+      moreTitle: 'Beyond Work.',
+      moreSub: 'Creative builds, music, and side experiments outside enterprise automation.',
+      moreSecTitle: 'Creative & Side Builds',
+      cumbiaKind: 'Music & Web',
+      cumbiaFullDesc: 'Web project for a psychedelic cumbia and surf-rock band, exploring interactive audio effects and visualizers with JavaScript and the Web Audio API.',
+      moreNextBadge: 'More Coming',
+      moreNextTitle: 'Other Experiments',
+      moreNextDesc: 'This corner holds personal tools, music projects, and creative web builds as they go public, kept separate from my core engineering portfolio.',
+      qrBadge: 'Digital Business Card',
+      qrTitle: 'Scan or Save Contact',
+      btnSaveContact: 'Save Contact (.vcf)',
+      toastCopied: 'Link copied to clipboard',
+      toastVcard: 'Contact card (.vcf) downloaded'
+    },
+    es: {
+      docTitle: 'Rubén Oliveros | Líder de Ingeniería en Automatización e IA',
+      navServices: 'Qué Hago',
+      navImpact: 'Impacto',
+      navProjects: 'Proyectos',
+      navContact: 'Contacto',
+      btnQrShort: 'QR',
+      statusBadge: 'Roles Remotos (EE. UU. / Global) y Consultoría',
+      heroEyebrow: 'Líder de Ingeniería en Automatización e IA',
+      heroHeadline: 'Construyo y opero automatizaciones empresariales que no fallan.',
+      heroSummary: '20+ años en ingeniería. Ayudo a equipos en EE. UU. y globales a reemplazar trabajo manual con bots RPA confiables, pipelines Python y SQL e IA auditada.',
+      ctaResume: 'CV (PDF)',
+      ctaEmail: 'Correo',
+      metaLine1: 'Medellín, CO · Remoto',
+      metaLine2: 'Inglés C2 · 23+ Certs UiPath',
+      metric1Val: '7d → 30m',
+      metric1: 'Cierre financiero mensual (carga -95%)',
+      metric2: 'Bots en producción gobernados y soportados',
+      metric3: 'Robots empresariales al 99.8% de precisión',
+      metric4: 'Menos falsas alertas (filtro 200 ms)',
+      secServicesTitle: 'Qué Hago',
+      pil1Title: 'RPA y Operación de Bots',
+      pil1Body: 'Construyo, estabilizo y lidero flotas de UiPath y Power Automate bajo SLAs exigentes.',
+      pil2Title: 'Pipelines de Datos Automatizados',
+      pil2Body: 'Conecto ERPs (SAP, Oracle) y APIs con Python y SQL para que reportes corran en segundos, no días.',
+      pil3Title: 'IA Segura en Producción',
+      pil3Body: 'Integro Azure OpenAI donde las reglas fijas no bastan, con aprobación en Teams y auditoría.',
+      secImpactTitle: 'Impacto Destacado',
+      linkFullLinkedIn: 'Trayectoria completa en LinkedIn ↗',
+      case1Metric: '170k/mes',
+      case1Meta: 'Consultor Independiente · 2025 - Actualidad',
+      case1Title: 'Cierre Financiero Automatizado (SAP a Oracle)',
+      case1Short: 'Reemplacé un cierre manual de 7 días (170k+ transacciones/mes) por un pipeline de 30 minutos en SQL y Azure OpenAI.',
+      case2Metric: '100+ bots',
+      case2Meta: 'Accelirate · 2023 - 2025',
+      case2Title: 'Liderazgo de Flotas RPA y Recuperación de SLAs',
+      case2Short: 'Lideré operación compartida sobre 75+ automatizaciones, incluyendo 104 bots de salud y 44 de entretenimiento al 100% de disponibilidad.',
+      case3Metric: '50+ bots',
+      case3Meta: 'Neostella · 2021 - 2023',
+      case3Title: 'Automatización Hipotecaria, Bancaria y Documental',
+      case3Short: 'Construí y mantuve 50+ robots UiPath (71 procesos) al 99.8% de precisión, bajando el mantenimiento en 30%.',
+      btnDetails: 'Ver detalle →',
+      secProjTitle: 'Proyectos Públicos',
+      linkAllGitHub: 'Ver todo en GitHub ↗',
+      proj1Short: 'Pipeline contable sintético SAP a Oracle con idempotencia por RunID y benchmark de 170k filas.',
+      proj2Short: 'Simuladores interactivos de RabbitMQ y Kafka para consumidores idempotentes, reintentos y DLQ.',
+      badgeLiveDemo: 'Demo en vivo',
+      proj3Short: 'CLI modular en Python que convierte PDFs a Markdown estructurado, texto limpio o imágenes.',
+      linkRepo: 'Repositorio ↗',
+      linkLiveDemo: 'Simulador en vivo ↗',
+      contactTitle: 'Conversemos.',
+      contactSub: '¿Buscas un líder remoto de automatización o evaluar un flujo para consultoría? Escríbeme.',
+      ctaWhatsapp: 'WhatsApp (+57 302 231 7262)',
+      btnOpenQr: 'QR / vCard',
+      copyPill: 'Copiar enlace',
+      footerLoc: 'Medellín, Colombia',
+      footerResume: 'CV (PDF)',
+      footerMore: 'Fuera del trabajo',
+      moreDocTitle: 'Rubén Oliveros | Fuera del trabajo',
+      backPortfolio: '← Volver al portafolio',
+      moreEyebrow: 'Fuera del trabajo',
+      moreTitle: 'Más allá del trabajo.',
+      moreSub: 'Proyectos creativos, música y experimentos fuera de la automatización empresarial.',
+      moreSecTitle: 'Proyectos Creativos y Personales',
+      cumbiaKind: 'Música y Web',
+      cumbiaFullDesc: 'Proyecto web para una banda de cumbia psicodélica y surf rock, explorando efectos de audio interactivos y visualizadores con JavaScript y Web Audio API.',
+      moreNextBadge: 'Próximamente',
+      moreNextTitle: 'Otros Experimentos',
+      moreNextDesc: 'Este espacio reúne herramientas personales, proyectos musicales y sitios creativos a medida que se publican, separados del portafolio profesional.',
+      qrBadge: 'Tarjeta Digital',
+      qrTitle: 'Escanea o Guarda mi Contacto',
+      btnSaveContact: 'Guardar Contacto (.vcf)',
+      toastCopied: 'Enlace copiado al portapapeles',
+      toastVcard: 'Tarjeta de contacto (.vcf) descargada'
+    }
+  };
 
-  // DOM Elements
+  let currentLang = localStorage.getItem('ro_lang') || 'en';
+  let currentTheme = localStorage.getItem('ro_theme') ||
+    (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  let activeCaseKey = null;
+  let lastTriggerEl = null;
+
   const htmlRoot = document.documentElement;
   const metaThemeColor = document.getElementById('metaThemeColor');
   const themeToggleBtn = document.getElementById('themeToggleBtn');
-  const btnLangEs = document.getElementById('btnLangEs');
   const btnLangEn = document.getElementById('btnLangEn');
+  const btnLangEs = document.getElementById('btnLangEs');
+  const btnMobileMenu = document.getElementById('btnMobileMenu');
+  const mobileDrawer = document.getElementById('mobileDrawer');
+
+  const btnDownloadResume = document.getElementById('btnDownloadResume');
+  const footerResumeLink = document.getElementById('footerResumeLink');
+  const heroEmailCta = document.getElementById('heroEmailCta');
+  const contactEmailBtn = document.getElementById('contactEmailBtn');
+  const contactWhatsappBtn = document.getElementById('contactWhatsappBtn');
+
+  const caseModal = document.getElementById('caseModal');
+  const caseModalMeta = document.getElementById('caseModalMeta');
+  const caseModalTitle = document.getElementById('caseModalTitle');
+  const caseModalBullets = document.getElementById('caseModalBullets');
+  const caseModalTags = document.getElementById('caseModalTags');
+  const btnCloseCaseModal = document.getElementById('btnCloseCaseModal');
+
+  const qrModal = document.getElementById('qrModal');
+  const btnOpenQrHeader = document.getElementById('btnOpenQrHeader');
+  const btnOpenQrContact = document.getElementById('btnOpenQrContact');
+  const btnCloseQrModal = document.getElementById('btnCloseQrModal');
   const btnSaveContact = document.getElementById('btnSaveContact');
-  const btnQuickVcard = document.getElementById('btnQuickVcard');
   const btnCopyLink = document.getElementById('btnCopyLink');
+  const btnCopyLinkModal = document.getElementById('btnCopyLinkModal');
   const toastBox = document.getElementById('toastBox');
   const toastMessage = document.getElementById('toastMessage');
 
-  // Dynamic URL
-  const currentUrl = (window.location.protocol.startsWith('http') && window.location.hostname !== 'localhost') 
-    ? window.location.href.split('?')[0].replace(/\/$/, '') + '/' 
+  const currentUrl = (window.location.protocol.startsWith('http') && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1')
+    ? window.location.href.split('?')[0].split('#')[0].replace(/\/$/, '') + '/'
     : 'https://rubenoliveros.github.io/';
 
-  // --- Initialize Application ---
-  function init() {
-    applyTheme(currentTheme, false);
-    applyLanguage(currentLang);
-    setupEventListeners();
-  }
-
-  // --- Theme Management ---
   function applyTheme(theme, save = true) {
     currentTheme = theme;
     htmlRoot.setAttribute('data-theme', theme);
     if (metaThemeColor) {
-      metaThemeColor.setAttribute('content', theme === 'dark' ? '#090d16' : '#2563eb');
+      metaThemeColor.setAttribute('content', theme === 'dark' ? '#161920' : '#FAFAFA');
     }
-    if (save) {
-      localStorage.setItem('ro_theme', theme);
-    }
+    if (save) localStorage.setItem('ro_theme', theme);
   }
 
-  function toggleTheme() {
-    const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
-    applyTheme(nextTheme, true);
-  }
-
-  // --- Language Management ---
   function applyLanguage(lang) {
-    currentLang = lang;
-    localStorage.setItem('ro_lang', lang);
-    htmlRoot.setAttribute('lang', lang);
+    const safeLang = lang === 'es' ? 'es' : 'en';
+    currentLang = safeLang;
+    localStorage.setItem('ro_lang', safeLang);
+    htmlRoot.setAttribute('lang', safeLang);
 
-    if (lang === 'en') {
-      btnLangEn.classList.add('active');
-      btnLangEs.classList.remove('active');
-    } else {
-      btnLangEs.classList.add('active');
-      btnLangEn.classList.remove('active');
-    }
+    btnLangEn.classList.toggle('active', safeLang === 'en');
+    btnLangEs.classList.toggle('active', safeLang === 'es');
 
-    const dict = TRANSLATIONS[lang] || TRANSLATIONS.es;
-    document.querySelectorAll('[data-i18n]').forEach(el => {
+    const dict = TRANSLATIONS[safeLang];
+    const isMorePage = document.body && document.body.getAttribute('data-page') === 'more';
+    document.title = isMorePage ? dict.moreDocTitle : dict.docTitle;
+
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
       const key = el.getAttribute('data-i18n');
-      if (dict[key]) {
-        el.textContent = dict[key];
+      if (dict[key]) el.textContent = dict[key];
+    });
+
+    const resume = RESUME_FILES[safeLang];
+    [btnDownloadResume, footerResumeLink].forEach((link) => {
+      if (link) {
+        link.setAttribute('href', resume.href);
+        link.setAttribute('download', resume.download);
       }
     });
 
-    // Update document title
-    if (lang === 'en') {
-      document.title = 'Rubén Oliveros | Automating Operations with AI, RPA & APIs';
-    } else {
-      document.title = 'Rubén Oliveros | Consultor en Automatización, RPA & AI | AI Engineering Leader';
+    if (heroEmailCta) heroEmailCta.setAttribute('href', EMAIL_URLS[safeLang]);
+    if (contactEmailBtn) contactEmailBtn.setAttribute('href', EMAIL_URLS[safeLang]);
+    if (contactWhatsappBtn) contactWhatsappBtn.setAttribute('href', WHATSAPP_URLS[safeLang]);
+
+    if (activeCaseKey && caseModal && !caseModal.hidden) {
+      renderCaseModal(activeCaseKey);
     }
   }
 
-  // --- vCard 3.0 Generation & Download ---
-  function generateVCardString() {
-    const isEn = currentLang === 'en';
-    const note = isEn ? CONTACT_DATA.noteEn : CONTACT_DATA.noteEs;
-    const title = isEn ? CONTACT_DATA.titleEn : CONTACT_DATA.title;
-    const org = isEn ? CONTACT_DATA.orgEn : CONTACT_DATA.org;
+  function renderCaseModal(caseKey) {
+    const data = CASE_DETAILS[caseKey] && CASE_DETAILS[caseKey][currentLang];
+    if (!data) return;
+    caseModalMeta.textContent = data.meta;
+    caseModalTitle.textContent = data.title;
+    caseModalBullets.innerHTML = '';
+    data.bullets.forEach((item) => {
+      const li = document.createElement('li');
+      li.textContent = item;
+      caseModalBullets.appendChild(li);
+    });
+    caseModalTags.innerHTML = '';
+    data.tags.forEach((tag) => {
+      const span = document.createElement('span');
+      span.className = 'tech-tag';
+      span.textContent = tag;
+      caseModalTags.appendChild(span);
+    });
+  }
 
+  function openModal(modalEl, triggerEl, focusEl) {
+    if (!modalEl) return;
+    lastTriggerEl = triggerEl || document.activeElement;
+    modalEl.hidden = false;
+    modalEl.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    if (focusEl) focusEl.focus();
+  }
+
+  function closeModal(modalEl) {
+    if (!modalEl || modalEl.hidden) return;
+    modalEl.hidden = true;
+    modalEl.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (modalEl === caseModal) activeCaseKey = null;
+    if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
+      lastTriggerEl.focus();
+    }
+  }
+
+  function toggleMobileMenu(forceState) {
+    if (!mobileDrawer || !btnMobileMenu) return;
+    const willOpen = typeof forceState === 'boolean' ? forceState : mobileDrawer.hidden;
+    mobileDrawer.hidden = !willOpen;
+    btnMobileMenu.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+  }
+
+  function generateVCardString() {
+    const isEs = currentLang === 'es';
     return [
       'BEGIN:VCARD',
       'VERSION:3.0',
       `N:${CONTACT_DATA.lastName};${CONTACT_DATA.firstName};;;`,
       `FN:${CONTACT_DATA.firstName} ${CONTACT_DATA.lastName}`,
-      `ORG:${org}`,
-      `TITLE:${title}`,
+      `ORG:${isEs ? CONTACT_DATA.orgEs : CONTACT_DATA.orgEn}`,
+      `TITLE:${isEs ? CONTACT_DATA.titleEs : CONTACT_DATA.titleEn}`,
       `TEL;TYPE=CELL,VOICE:${CONTACT_DATA.phone}`,
       `EMAIL;TYPE=WORK,INTERNET:${CONTACT_DATA.email}`,
       `URL;TYPE=WORK:${currentUrl}`,
       `URL;TYPE=LINKEDIN:${CONTACT_DATA.linkedIn}`,
       `ADR;TYPE=WORK:;;${CONTACT_DATA.city};${CONTACT_DATA.state};;${CONTACT_DATA.country}`,
-      `NOTE:${note}`,
+      `NOTE:${isEs ? CONTACT_DATA.noteEs : CONTACT_DATA.noteEn}`,
       'END:VCARD'
     ].join('\r\n');
   }
 
   function downloadVCard() {
-    const vcardContent = generateVCardString();
-    const blob = new Blob([vcardContent], { type: 'text/vcard;charset=utf-8;' });
-    const filename = `Ruben-Oliveros-Contacto.vcf`;
-
-    if (navigator.msSaveBlob) {
-      navigator.msSaveBlob(blob, filename);
-    } else {
-      const link = document.createElement('a');
-      const url = URL.createObjectURL(blob);
-      link.href = url;
-      link.setAttribute('download', filename);
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-    }
-
-    showToast(currentLang === 'en' ? 'Contact card downloaded!' : '¡Tarjeta de contacto guardada!');
+    const blob = new Blob([generateVCardString()], { type: 'text/vcard;charset=utf-8;' });
+    const link = document.createElement('a');
+    const url = URL.createObjectURL(blob);
+    link.href = url;
+    link.setAttribute('download', 'Ruben-Oliveros-Contact.vcf');
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast(TRANSLATIONS[currentLang].toastVcard);
   }
 
-  // --- Toast Feedback ---
   let toastTimer = null;
   function showToast(msg) {
-    if (!toastBox) return;
+    if (!toastBox || !toastMessage) return;
     toastMessage.textContent = msg;
     toastBox.classList.add('active');
-
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      toastBox.classList.remove('active');
-    }, 2800);
+    toastTimer = setTimeout(() => toastBox.classList.remove('active'), 2600);
   }
 
-  // --- Copy Page Link ---
   async function copyPageLink() {
-    const targetUrl = (window.location.protocol.startsWith('http') && window.location.hostname !== 'localhost') 
-      ? window.location.href 
-      : 'https://rubenoliveros.github.io/';
-
     try {
       if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(targetUrl);
+        await navigator.clipboard.writeText(currentUrl);
       } else {
-        const textArea = document.createElement('textarea');
-        textArea.value = targetUrl;
-        textArea.style.position = 'fixed';
-        textArea.style.left = '-999999px';
-        document.body.appendChild(textArea);
-        textArea.focus();
-        textArea.select();
+        const ta = document.createElement('textarea');
+        ta.value = currentUrl;
+        ta.style.position = 'fixed';
+        ta.style.left = '-999999px';
+        document.body.appendChild(ta);
+        ta.select();
         document.execCommand('copy');
-        document.body.removeChild(textArea);
+        document.body.removeChild(ta);
       }
-
-      const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.es;
-      showToast(dict.toastCopied);
+      showToast(TRANSLATIONS[currentLang].toastCopied);
     } catch (err) {
-      showToast('URL: ' + targetUrl);
+      showToast(currentUrl);
     }
   }
 
-  // --- Event Listeners Setup ---
-  function setupEventListeners() {
-    if (themeToggleBtn) {
-      themeToggleBtn.addEventListener('click', toggleTheme);
+  function init() {
+    applyTheme(currentTheme, false);
+    applyLanguage(currentLang);
+
+    if (themeToggleBtn) themeToggleBtn.addEventListener('click', () => applyTheme(currentTheme === 'dark' ? 'light' : 'dark', true));
+    if (btnLangEn) btnLangEn.addEventListener('click', () => applyLanguage('en'));
+    if (btnLangEs) btnLangEs.addEventListener('click', () => applyLanguage('es'));
+
+    if (btnMobileMenu) btnMobileMenu.addEventListener('click', () => toggleMobileMenu());
+    if (mobileDrawer) {
+      mobileDrawer.querySelectorAll('a').forEach((a) => {
+        a.addEventListener('click', () => toggleMobileMenu(false));
+      });
     }
 
-    if (btnLangEs) {
-      btnLangEs.addEventListener('click', () => applyLanguage('es'));
-    }
-    if (btnLangEn) {
-      btnLangEn.addEventListener('click', () => applyLanguage('en'));
+    document.querySelectorAll('[data-case]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-case');
+        activeCaseKey = key;
+        renderCaseModal(key);
+        openModal(caseModal, btn, btnCloseCaseModal);
+      });
+    });
+
+    if (btnCloseCaseModal) btnCloseCaseModal.addEventListener('click', () => closeModal(caseModal));
+    if (caseModal) {
+      caseModal.addEventListener('click', (e) => {
+        if (e.target === caseModal) closeModal(caseModal);
+      });
     }
 
-    if (btnSaveContact) {
-      btnSaveContact.addEventListener('click', downloadVCard);
-    }
-    if (btnQuickVcard) {
-      btnQuickVcard.addEventListener('click', downloadVCard);
+    if (btnOpenQrHeader) btnOpenQrHeader.addEventListener('click', () => openModal(qrModal, btnOpenQrHeader, btnCloseQrModal));
+    if (btnOpenQrContact) btnOpenQrContact.addEventListener('click', () => openModal(qrModal, btnOpenQrContact, btnCloseQrModal));
+    if (btnCloseQrModal) btnCloseQrModal.addEventListener('click', () => closeModal(qrModal));
+    if (qrModal) {
+      qrModal.addEventListener('click', (e) => {
+        if (e.target === qrModal) closeModal(qrModal);
+      });
     }
 
-    if (btnCopyLink) {
-      btnCopyLink.addEventListener('click', copyPageLink);
-    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeModal(caseModal);
+        closeModal(qrModal);
+        toggleMobileMenu(false);
+      }
+    });
+
+    if (btnSaveContact) btnSaveContact.addEventListener('click', downloadVCard);
+    if (btnCopyLink) btnCopyLink.addEventListener('click', copyPageLink);
+    if (btnCopyLinkModal) btnCopyLinkModal.addEventListener('click', copyPageLink);
 
     if (window.matchMedia) {
-      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
-        if (!localStorage.getItem('ro_theme')) {
-          applyTheme(e.matches ? 'dark' : 'light', false);
-        }
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+        if (!localStorage.getItem('ro_theme')) applyTheme(e.matches ? 'dark' : 'light', false);
       });
     }
   }
 
-  // Run on DOM ready
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
   } else {

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+
+  <title>Rubén Oliveros | Beyond Work</title>
+  <meta name="description" content="Creative builds, music, and side projects by Rubén Oliveros outside enterprise automation." />
+  <meta name="robots" content="noindex, follow" />
+  <meta name="theme-color" content="#FAFAFA" id="metaThemeColor" />
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Prevent theme flash before first paint -->
+  <script>
+    (function () {
+      var saved = localStorage.getItem('ro_theme');
+      var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="more">
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-mark" aria-label="Back to Rubén Oliveros portfolio">
+        <span class="brand-monogram">RO</span>
+        <span class="brand-name" data-i18n="backPortfolio">← Back to Portfolio</span>
+      </a>
+
+      <div class="header-controls">
+        <div class="lang-switch" role="group" aria-label="Language selector">
+          <button type="button" class="lang-btn active" id="btnLangEn" aria-label="English">EN</button>
+          <button type="button" class="lang-btn" id="btnLangEs" aria-label="Español">ES</button>
+        </div>
+
+        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Toggle color theme" title="Toggle theme">
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content more-main">
+
+    <section class="more-hero" aria-label="Side projects introduction">
+      <p class="hero-eyebrow" data-i18n="moreEyebrow">Off the Clock</p>
+      <h1 class="hero-title" data-i18n="moreTitle">Beyond Work.</h1>
+      <p class="hero-summary" data-i18n="moreSub">
+        Creative builds, music, and side experiments outside enterprise automation.
+      </p>
+    </section>
+
+    <section class="content-section" aria-labelledby="sideProjectsHeading">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-index">01</span>
+          <h2 class="section-title" id="sideProjectsHeading" data-i18n="moreSecTitle">Creative &amp; Side Builds</h2>
+        </div>
+      </div>
+
+      <div class="cards-grid-2">
+        <article class="project-card">
+          <div class="card-top">
+            <span class="mono-pill" data-i18n="cumbiaKind">Music &amp; Web</span>
+          </div>
+          <h3 class="project-title">Cumbia Reverb</h3>
+          <p class="project-body" data-i18n="cumbiaFullDesc">
+            Web project for a psychedelic cumbia and surf-rock band, exploring interactive audio effects and visualizers with JavaScript and the Web Audio API.
+          </p>
+          <div class="tag-row">
+            <span class="tech-tag">JavaScript</span>
+            <span class="tech-tag">Web Audio API</span>
+            <span class="tech-tag">Canvas</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/rubenoliveros/cumbia-reverb-web" target="_blank" rel="noopener noreferrer" class="link-inline link-accent" data-i18n="linkRepo">
+              Repository ↗
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card more-placeholder-card">
+          <div class="card-top">
+            <span class="mono-pill" data-i18n="moreNextBadge">More Coming</span>
+          </div>
+          <h3 class="project-title" data-i18n="moreNextTitle">Other Experiments</h3>
+          <p class="project-body" data-i18n="moreNextDesc">
+            This corner holds personal tools, music projects, and creative web builds as they go public, kept separate from my core engineering portfolio.
+          </p>
+          <div class="project-links">
+            <a href="index.html" class="link-inline" data-i18n="backPortfolio">
+              ← Back to Portfolio
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">
+        © 2026 Rubén Oliveros · <span data-i18n="footerLoc">Medellín, Colombia</span>
+      </p>
+      <div class="footer-links">
+        <a href="index.html" data-i18n="backPortfolio">← Back to Portfolio</a>
+        <span>·</span>
+        <a href="https://github.com/rubenoliveros" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
