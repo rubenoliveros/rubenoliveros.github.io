@@ -163,14 +163,117 @@ a {
 }
 
 .main-nav a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 68px;
   font-size: 0.92rem;
   font-weight: 500;
   color: var(--text-secondary);
   transition: color var(--transition);
 }
 
-.main-nav a:hover {
+.main-nav a:hover,
+.main-nav a.active {
   color: var(--accent);
+}
+
+.main-nav a.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--accent);
+}
+
+/* --- Reading Progress Hairline --- */
+.scroll-progress-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: transparent;
+  pointer-events: none;
+}
+
+.scroll-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  transition: width 60ms linear;
+}
+
+/* --- Minimalist Right-Edge Section Rail (Wide Desktop >= 1260px) --- */
+.section-rail {
+  position: fixed;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 30;
+  display: none;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+@media (min-width: 1260px) {
+  .section-rail {
+    display: flex;
+  }
+}
+
+.rail-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 4px;
+  color: var(--text-muted);
+  transition: color var(--transition);
+}
+
+.rail-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  opacity: 0;
+  transform: translateX(4px);
+  pointer-events: none;
+  transition: opacity var(--transition), transform var(--transition);
+  white-space: nowrap;
+}
+
+.rail-tick {
+  width: 14px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--border-strong);
+  transition: width var(--transition), background-color var(--transition);
+}
+
+.rail-item:hover .rail-label,
+.rail-item:focus-visible .rail-label,
+.rail-item.active .rail-label {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.rail-item:hover .rail-tick,
+.rail-item:focus-visible .rail-tick {
+  width: 22px;
+  background: var(--text-secondary);
+}
+
+.rail-item.active {
+  color: var(--accent);
+}
+
+.rail-item.active .rail-tick {
+  width: 28px;
+  background: var(--accent);
 }
 
 .header-controls {
@@ -414,6 +517,14 @@ a {
   background: var(--bg-surface);
   color: var(--text-primary);
   border: 1px solid var(--border-strong);
+}
+
+.btn-secondary svg {
+  width: 17px;
+  height: 17px;
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
 }
 
 .btn-secondary:hover {
@@ -797,7 +908,20 @@ a {
 .contact-actions {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
+}
+
+.contact-path {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.contact-path-hint {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+  padding-left: 2px;
 }
 
 .contact-utility-row {
@@ -1087,13 +1211,13 @@ a {
 
   .hero-actions {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 10px;
   }
 
   .hero-actions .btn-primary,
   .hero-actions .btn-secondary {
-    grid-column: span 2;
+    grid-column: span 3;
     width: 100%;
   }
 
@@ -1101,7 +1225,8 @@ a {
     border: 1px solid var(--border-hairline);
     background: var(--bg-surface);
     justify-content: center;
-    padding: 0 12px;
+    padding: 0 8px;
+    font-size: 0.86rem;
   }
 
   .metrics-band {

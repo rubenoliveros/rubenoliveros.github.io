@@ -126,12 +126,17 @@
       navImpact: 'Impact',
       navProjects: 'Projects',
       navContact: 'Contact',
+      railTop: 'Overview',
       btnQrShort: 'QR',
       statusBadge: 'Remote Roles (US / Global) & Consulting',
       heroEyebrow: 'Automation & AI Engineering Leader',
       heroHeadline: "I build and run enterprise automations that don't break.",
       heroSummary: '20+ years in engineering. I help US and global teams replace manual work with reliable RPA bots, Python & SQL pipelines, and audited AI.',
       ctaResume: 'Resume (PDF)',
+      ctaBookShort: 'Book 30 min',
+      ctaBookCall: 'Book a 30-min call',
+      calHint: 'Pick a Tue/Thu slot to walk through a role or bottleneck.',
+      waHint: 'Prefer to talk right away? Send a direct message.',
       ctaEmail: 'Email',
       metaLine1: 'Medellín, CO · Remote',
       metaLine2: 'English C2 · 23+ UiPath Certs',
@@ -172,7 +177,7 @@
       linkLiveDemo: 'Live Simulator ↗',
       contactTitle: "Let's talk.",
       contactSub: 'Hiring for a remote automation role or reviewing a workflow for consulting? Reach out directly.',
-      ctaWhatsapp: 'WhatsApp (+57 302 231 7262)',
+      ctaWhatsapp: 'Message on WhatsApp now',
       btnOpenQr: 'QR / vCard',
       copyPill: 'Copy link',
       footerLoc: 'Medellín, Colombia',
@@ -201,12 +206,17 @@
       navImpact: 'Impacto',
       navProjects: 'Proyectos',
       navContact: 'Contacto',
+      railTop: 'Inicio',
       btnQrShort: 'QR',
       statusBadge: 'Roles Remotos (EE. UU. / Global) y Consultoría',
       heroEyebrow: 'Líder de Ingeniería en Automatización e IA',
       heroHeadline: 'Construyo y opero automatizaciones empresariales que no fallan.',
       heroSummary: '20+ años en ingeniería. Ayudo a equipos en EE. UU. y globales a reemplazar trabajo manual con bots RPA confiables, pipelines Python y SQL e IA auditada.',
       ctaResume: 'CV (PDF)',
+      ctaBookShort: 'Agendar 30 min',
+      ctaBookCall: 'Agendar 30 minutos',
+      calHint: 'Elige un espacio (mar/jue) para revisar un rol o cuello de botella.',
+      waHint: '¿Prefieres hablar de una vez? Escríbeme directo.',
       ctaEmail: 'Correo',
       metaLine1: 'Medellín, CO · Remoto',
       metaLine2: 'Inglés C2 · 23+ Certs UiPath',
@@ -247,7 +257,7 @@
       linkLiveDemo: 'Simulador en vivo ↗',
       contactTitle: 'Conversemos.',
       contactSub: '¿Buscas un líder remoto de automatización o evaluar un flujo para consultoría? Escríbeme.',
-      ctaWhatsapp: 'WhatsApp (+57 302 231 7262)',
+      ctaWhatsapp: 'Escríbeme por WhatsApp ahora',
       btnOpenQr: 'QR / vCard',
       copyPill: 'Copiar enlace',
       footerLoc: 'Medellín, Colombia',
@@ -308,10 +318,118 @@
   const btnCopyLinkModal = document.getElementById('btnCopyLinkModal');
   const toastBox = document.getElementById('toastBox');
   const toastMessage = document.getElementById('toastMessage');
+  const scrollProgress = document.getElementById('scrollProgress');
+  let calLoaded = false;
 
   const currentUrl = (window.location.protocol.startsWith('http') && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1')
     ? window.location.href.split('?')[0].split('#')[0].replace(/\/$/, '') + '/'
     : 'https://rubenoliveros.github.io/';
+
+  function syncCalTheme(theme) {
+    if (typeof window.Cal !== 'function') return;
+    window.Cal('ui', {
+      theme: theme === 'dark' ? 'dark' : 'light',
+      styles: {
+        branding: { brandColor: theme === 'dark' ? '#82a6d1' : '#1e3a5f' }
+      },
+      hideEventTypeDetails: false,
+      layout: 'month_view'
+    });
+  }
+
+  function initCalEmbed() {
+    if (calLoaded || !document.querySelector('.js-cal-trigger')) return;
+    calLoaded = true;
+    (function (C, A, L) {
+      let p = function (a, ar) { a.q.push(ar); };
+      let d = C.document;
+      C.Cal = C.Cal || function () {
+        let cal = C.Cal;
+        let ar = arguments;
+        if (!cal.loaded) {
+          cal.ns = {};
+          cal.q = cal.q || [];
+          d.head.appendChild(d.createElement('script')).src = A;
+          cal.loaded = true;
+        }
+        if (ar[0] === L) {
+          const api = function () { p(api, arguments); };
+          const namespace = ar[1];
+          api.q = api.q || [];
+          if (typeof namespace === 'string') {
+            cal.ns[namespace] = cal.ns[namespace] || api;
+            p(cal.ns[namespace], ar);
+            p(cal, ['initNamespace', namespace]);
+          } else p(cal, ar);
+          return;
+        }
+        p(cal, ar);
+      };
+    })(window, 'https://app.cal.com/embed/embed.js', 'init');
+
+    window.Cal('init', { origin: 'https://cal.com' });
+    syncCalTheme(currentTheme);
+
+    document.querySelectorAll('.js-cal-trigger').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        if (typeof window.Cal === 'function') {
+          e.preventDefault();
+          syncCalTheme(currentTheme);
+          window.Cal('modal', {
+            calLink: 'rubenoliveros/30min',
+            config: { layout: 'month_view', theme: currentTheme === 'dark' ? 'dark' : 'light' }
+          });
+        }
+      });
+    });
+  }
+
+  function initScrollSpy() {
+    const sectionIds = ['top', 'what-i-do', 'impact', 'projects', 'contact'];
+    const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
+    const navLinks = document.querySelectorAll('.main-nav a[data-section], .section-rail a[data-section]');
+    if (!sections.length || !navLinks.length) return;
+
+    function updateProgressAndActive() {
+      const scrollY = window.scrollY || window.pageYOffset;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (scrollProgress && docHeight > 0) {
+        const pct = Math.min(100, Math.max(0, (scrollY / docHeight) * 100));
+        scrollProgress.style.width = pct + '%';
+      }
+
+      let activeId = 'top';
+      if (docHeight > 0 && scrollY >= docHeight - 60) {
+        activeId = 'contact';
+      } else {
+        const triggerOffset = 140;
+        for (let i = sections.length - 1; i >= 0; i--) {
+          const rect = sections[i].getBoundingClientRect();
+          if (rect.top <= triggerOffset) {
+            activeId = sections[i].id;
+            break;
+          }
+        }
+      }
+
+      navLinks.forEach((link) => {
+        link.classList.toggle('active', link.getAttribute('data-section') === activeId);
+      });
+    }
+
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          updateProgressAndActive();
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }, { passive: true });
+
+    updateProgressAndActive();
+  }
 
   function applyTheme(theme, save = true) {
     currentTheme = theme;
@@ -319,6 +437,7 @@
     if (metaThemeColor) {
       metaThemeColor.setAttribute('content', theme === 'dark' ? '#161920' : '#FAFAFA');
     }
+    syncCalTheme(theme);
     if (save) localStorage.setItem('ro_theme', theme);
   }
 
@@ -468,6 +587,8 @@
   function init() {
     applyTheme(currentTheme, false);
     applyLanguage(currentLang);
+    initCalEmbed();
+    initScrollSpy();
 
     if (themeToggleBtn) themeToggleBtn.addEventListener('click', () => applyTheme(currentTheme === 'dark' ? 'light' : 'dark', true));
     if (btnLangEn) btnLangEn.addEventListener('click', () => applyLanguage('en'));

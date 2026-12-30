@@ -81,10 +81,10 @@
       </a>
 
       <nav class="main-nav" aria-label="Primary navigation">
-        <a href="#what-i-do" data-i18n="navServices">What I Do</a>
-        <a href="#impact" data-i18n="navImpact">Impact</a>
-        <a href="#projects" data-i18n="navProjects">Projects</a>
-        <a href="#contact" data-i18n="navContact">Contact</a>
+        <a href="#what-i-do" data-section="what-i-do" data-i18n="navServices">What I Do</a>
+        <a href="#impact" data-section="impact" data-i18n="navImpact">Impact</a>
+        <a href="#projects" data-section="projects" data-i18n="navProjects">Projects</a>
+        <a href="#contact" data-section="contact" data-i18n="navContact">Contact</a>
       </nav>
 
       <div class="header-controls">
@@ -139,7 +139,36 @@
         <a href="#contact" data-i18n="navContact">Contact</a>
       </div>
     </nav>
+
+    <!-- Subtle Reading Progress Hairline -->
+    <div class="scroll-progress-track" aria-hidden="true">
+      <div class="scroll-progress-bar" id="scrollProgress"></div>
+    </div>
   </header>
+
+  <!-- Minimalist Right-Edge Section Rail (Wide Desktop Only >= 1260px) -->
+  <aside class="section-rail" aria-label="Page sections">
+    <a href="#top" class="rail-item active" data-section="top">
+      <span class="rail-label" data-i18n="railTop">Overview</span>
+      <span class="rail-tick" aria-hidden="true"></span>
+    </a>
+    <a href="#what-i-do" class="rail-item" data-section="what-i-do">
+      <span class="rail-label" data-i18n="navServices">What I Do</span>
+      <span class="rail-tick" aria-hidden="true"></span>
+    </a>
+    <a href="#impact" class="rail-item" data-section="impact">
+      <span class="rail-label" data-i18n="navImpact">Impact</span>
+      <span class="rail-tick" aria-hidden="true"></span>
+    </a>
+    <a href="#projects" class="rail-item" data-section="projects">
+      <span class="rail-label" data-i18n="navProjects">Projects</span>
+      <span class="rail-tick" aria-hidden="true"></span>
+    </a>
+    <a href="#contact" class="rail-item" data-section="contact">
+      <span class="rail-label" data-i18n="navContact">Contact</span>
+      <span class="rail-tick" aria-hidden="true"></span>
+    </a>
+  </aside>
 
   <main class="container main-content">
 
@@ -180,12 +209,28 @@
             </a>
 
             <a
+              href="https://cal.com/rubenoliveros/30min"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-secondary js-cal-trigger"
+              id="heroCalBtn"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <span data-i18n="ctaBookShort">Book 30 min</span>
+            </a>
+
+            <a
               href="https://www.linkedin.com/in/rubenoliveros"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn-secondary"
+              class="btn-ghost"
             >
-              <span>LinkedIn ↗</span>
+              LinkedIn ↗
             </a>
 
             <a
@@ -449,27 +494,46 @@
         </div>
 
         <div class="contact-actions">
-          <a
-            href="mailto:ruben.oliveros@gmail.com?subject=Role%20or%20Automation%20Consulting%20Inquiry"
-            class="btn-primary"
-            id="contactEmailBtn"
-          >
-            <span>ruben.oliveros@gmail.com</span>
-          </a>
+          <div class="contact-path">
+            <a
+              href="https://cal.com/rubenoliveros/30min"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary btn-full js-cal-trigger"
+              id="contactCalBtn"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <span data-i18n="ctaBookCall">Book a 30-min call</span>
+            </a>
+            <p class="contact-path-hint" data-i18n="calHint">Pick a Tue/Thu slot to walk through a role or bottleneck.</p>
+          </div>
 
-          <a
-            href="https://wa.me/573022317262?text=Hi%20Rub%C3%A9n%2C%20I%20reviewed%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20role%20or%20automation%20project."
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-secondary"
-            id="contactWhatsappBtn"
-          >
-            <span data-i18n="ctaWhatsapp">WhatsApp (+57 302 231 7262)</span>
-          </a>
+          <div class="contact-path">
+            <a
+              href="https://wa.me/573022317262?text=Hi%20Rub%C3%A9n%2C%20I%20reviewed%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20role%20or%20automation%20project."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-secondary btn-full"
+              id="contactWhatsappBtn"
+            >
+              <span data-i18n="ctaWhatsapp">Message on WhatsApp now</span>
+            </a>
+            <p class="contact-path-hint" data-i18n="waHint">Prefer to talk right away? Send a direct message.</p>
+          </div>
 
           <div class="contact-utility-row">
+            <a
+              href="mailto:ruben.oliveros@gmail.com?subject=Role%20or%20Automation%20Consulting%20Inquiry"
+              class="channel-chip"
+              id="contactEmailBtn"
+              data-i18n="ctaEmail"
+            >Email</a>
             <a href="https://www.linkedin.com/in/rubenoliveros" target="_blank" rel="noopener noreferrer" class="channel-chip">LinkedIn ↗</a>
-            <a href="https://github.com/rubenoliveros" target="_blank" rel="noopener noreferrer" class="channel-chip">GitHub ↗</a>
             <button type="button" class="channel-chip" id="btnOpenQrContact" data-i18n="btnOpenQr">QR / vCard</button>
             <button type="button" class="channel-chip" id="btnCopyLink" data-i18n="copyPill">Copy link</button>
           </div>
